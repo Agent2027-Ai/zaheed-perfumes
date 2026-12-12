@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  phone     String?
+  password  String
+  role      String   @default("CUSTOMER") // CUSTOMER | ADMIN
+  address   String?
+  city      String?
+  pincode   String?
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  title            String
+  category         String           // For Him | For Her | Gift Set | Attars
+  shortDescription String           @default("")
+  description      String           @default("")
+  topNotes         String           @default("")
+  heartNotes       String           @default("")
+  baseNotes        String           @default("")
+  longevity        String           @default("8–12 Hours")
+  concentration    String           @default("Extrait de Parfum")
+  imagesJson       String           @default("[]") // JSON array of image paths/URLs
+  featured         Boolean          @default(false)
+  active           Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  variants         ProductVariant[]
+  orderItems       OrderItem[]
+  reviews          Review[]
+  restockAlerts    RestockAlert[]
+}
+
+model ProductVariant {
+  id             String  @id @default(cuid())
+  productId      String
+  product        Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label          String  // e.g., "10 ml", "20 ml", "30 ml", "50 ml"
+  price          Int     // INR
+  compareAtPrice Int?
+  stock          Int     @default(20)
+  sku            String?
+}
+
+model PromoCode {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  discountType  String   @default("PERCENT") // PERCENT | FLAT
+  discountValue Int      // e.g., 10 for 10% or 100 for ₹100
+  minOrder      Int      @default(0)
+  maxUses       Int      @default(100)
+  usedCount     Int      @default(0)
+  active        Boolean  @default(true)
+  expiresAt     DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  orderNumber       String      @unique
+  userId            String?
+  user              User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName      String
+  customerEmail     String
+  customerPhone     String
+  shippingAddress   String
+  city              String      @default("Mumbai")
+  pincode           String      @default("400060")
+  subtotal          Int
+  discountAmount    Int         @default(0)
+  shippingFee       Int         @default(0)
+  giftWrap          Boolean     @default(false)
+  giftMessage       String?
+  totalAmount       Int
+  promoCode         String?
+  paymentMethod     String      @default("RAZORPAY") // RAZORPAY | COD
+  paymentStatus     String      @default("PENDING")  // PENDING | PAID | FAILED
+  orderStatus       String      @default("PENDING")  // PENDING | CONFIRMED | SHIPPED | DELIVERED | CANCELLED
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  items             OrderItem[]
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName String
+  variantName String
+  image       String  @default("")
+  unitPrice   Int
+  quantity    Int
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerName String
+  city         String   @default("Mumbai")
+  rating       Int      @default(5)
+  comment      String
+  approved     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model RestockAlert {
+  id          String   @id @default(cuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantName String
+  contact     String   // Phone or Email
+  createdAt   DateTime @default(now())
+}

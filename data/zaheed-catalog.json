@@ -1,0 +1,553 @@
+{
+  "scrapedAt": "2026-12-12T07:40:37.782Z",
+  "source": "https://zaheedperfumes.com",
+  "platform": "woocommerce",
+  "brand": {
+    "name": "Zaheed Perfumes",
+    "title": "Zaheed Perfumes at Jogeshwari | Fragrance Thats Defines You!",
+    "description": "Get your signature scent at the most affordable rate. Visit Zaheed Perfumes in Jogeshwari for the premium fragrance collection. Buy Now!",
+    "address": "Near Sunni Jama Masjid, Bandra Plot, Jogeshwari East, Mumbai, Maharashtra 400060",
+    "phone": "+91 86938 23006",
+    "email": "zaheedperfumes@gmail.com",
+    "assets": [
+      "/images/zaheed/brand-xo7tc1.jpg",
+      "/images/zaheed/brand-xai7p6.jpg",
+      "/images/zaheed/brand-ishymw.webp",
+      "/images/zaheed/brand-npyvxw.webp",
+      "/images/zaheed/brand-gokymx.webp",
+      "/images/zaheed/brand-x0d7ou.png",
+      "/images/zaheed/brand-rbwei5.webp",
+      "/images/zaheed/brand-u7mt2l.webp",
+      "/images/zaheed/brand-878vxq.webp",
+      "/images/zaheed/brand-6oovdl.webp",
+      "/images/zaheed/brand-tkb6k.webp",
+      "/images/zaheed/brand-oq1034.png",
+      "/images/zaheed/brand-q5j7vm.jpg",
+      "/images/zaheed/brand-336a3t.jpg",
+      "/images/zaheed/brand-hil9uw.png",
+      "/images/zaheed/brand-jw0u1e.jpg",
+      "/images/zaheed/brand-phovd5.jpg",
+      "/images/zaheed/brand-4xd8ql.jpg",
+      "/images/zaheed/brand-h7nbqr.jpg",
+      "/images/zaheed/brand-h9klrw.jpg",
+      "/images/zaheed/brand-rkwllg.webp",
+      "/images/zaheed/brand-ux4stn.webp"
+    ]
+  },
+  "collections": [
+    {
+      "id": "18",
+      "title": "For Her",
+      "slug": "for-her",
+      "description": "",
+      "image": null,
+      "productsCount": 2
+    },
+    {
+      "id": "24",
+      "title": "For Him",
+      "slug": "for-him",
+      "description": "",
+      "image": "/images/zaheed/col-for-him-ge4800.jpg",
+      "productsCount": 7
+    },
+    {
+      "id": "27",
+      "title": "Gift Set",
+      "slug": "gift-set",
+      "description": "",
+      "image": null,
+      "productsCount": 1
+    }
+  ],
+  "products": [
+    {
+      "id": "1161",
+      "title": "Baddie Boa | For Her | Zaheed Perfumes",
+      "slug": "baddie-boa-for-her-zaheed-perfumes",
+      "description": "TOP NOTES (First Impression) A radiant, sparkling opening of Almond Blossom, juicy Clementine, and dewy Cyclamen. Soft, fresh, and playfully sweet, it is a first impression that turns heads. HEART NOTES (Heart) A lush, romantic bouquet of Amaryllis, Sambac Jasmine, and velvety Rose. Opulent and feminine, it is a floral heart that feels glamorous and unforgettable. BASE NOTES (Lasting Scent) A warm, sensual foundation of glowing Amber, cozy White Musk, and creamy Vanilla. A smooth, enveloping finish that leaves a soft, seductive trail behind you. When to Wear It Baddie Boa is a confident, feminine, and irresistibly sweet fragrance with a floral-gourmand personality that is made to be noticed. Season: A versatile choice for Spring, Fall, and cooler evenings, when its floral brightness and amber-vanilla warmth shine. It also suits warm nights worn lightly. Occasion: Girls&#8217; nights, date nights, parties, celebrations, brunches, or any time you want to walk in like the main character. Why You&#8217;ll Love It A Statement of Confidence: Fruity brightness, opulent florals, and a creamy amber base come together in a scent that is sweet, sassy, and sophisticated. Warm, Cuddly Dry-Down: The amber, white musk, and vanilla base settles into a soft, skin-hugging glow that lingers and invites compliments. Collector-Worthy Presentation: A gold crown-topped bottle with a black label, hot pink feather details, and a jeweled tiara. It is a gift-ready 50ml that looks as good as it smells.",
+      "shortDescription": "The Scent Profile Step into a world of bold glamour with Baddie Boa, a fragrance that turns attitude into an art form. This scent beautifully contrasts the bright, sparkling sweetness of clementine and almond blossom with a lush heart of rose, jasmine, and amaryllis, all melting into a warm, velvety base of amber, white musk, and vanilla. It is a flirtatious, show-stopping masterpiece crafted for those who want to exude an aura of confidence, charm, and irresistible allure.",
+      "notes": {
+        "top": "A radiant, sparkling opening of Almond Blossom, juicy Clementine, and dewy Cyclamen. Soft, fresh, and playfully sweet, it is a first impression that turns heads.",
+        "heart": "A lush, romantic bouquet of Amaryllis, Sambac Jasmine, and velvety Rose. Opulent and feminine, it is a floral heart that feels glamorous and unforgettable.",
+        "base": "A warm, sensual foundation of glowing Amber, cozy White Musk, and creamy Vanilla. A smooth, enveloping finish that leaves a soft, seductive trail behind you."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Her",
+      "categories": [
+        "For Her"
+      ],
+      "tags": [],
+      "price": 599,
+      "compareAtPrice": 699,
+      "variants": [
+        {
+          "id": "1162",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-npyvxw.webp",
+        "/images/zaheed/baddie-boa-for-her-zaheed-perfumes-2-ia8cyy.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/baddie-boa-for-her-zaheed-perfumes/"
+    },
+    {
+      "id": "1151",
+      "title": "Mr Rizz | For Him | Zaheed Perfumes",
+      "slug": "mr-rizz-for-him-zaheed-perfumes",
+      "description": "TOP NOTES (First Impression) A smooth, head-turning opening of Jasmine Flower and juicy Peach Nectar, laced with the warm, boozy depth of Rum and a glow of golden Amber. A charismatic introduction that is sweet, bold, and impossible to ignore. HEART NOTES (Heart) A lush heart of Candied Rose and creamy Vanilla, deepened by earthy Patchouli and lifted by the delicate freshness of Lily of the Valley. Romantic, rich, and intoxicating. BASE NOTES (Lasting Scent) A sensual, long-lasting foundation of resinous Amber, soft White Musk, velvety Vanilla, and warm Sandalwood. A smooth, enveloping finish that leaves an unforgettable trail behind you. When to Wear It Mr. Rizz is a bold, charming, and irresistibly warm fragrance with a confident, gourmand-floral personality. Season: Best in Fall, Winter, and cooler evenings, when its amber warmth and sweet, boozy notes shine. It also works on warm nights if you apply lightly. Occasion: Date nights, parties, evenings out, special occasions, or any time you want to make an entrance. Why You&#8217;ll Love It A Statement Scent: Peach, rum, and jasmine up top, candied rose in the heart, and amber and vanilla below. The result is a fruity-floral-gourmand blend that is playful, polished, and attention-grabbing. Warm, Lingering Dry-Down: The base of Amber, White Musk, Vanilla, and Sandalwood settles into a creamy, sweet-woody skin scent that stays with you and gets noticed. Collector-Worthy Presentation: A crown-topped bottle with a black and gold label, diamond-chain details, and a 50ml size that is easy to carry.",
+      "shortDescription": "The Scent Profile Indulge in the royal allure of Mr. Rizz, a fragrance that redefines modern charm. Jasmine and peach nectar shimmer over a molten heart of candied rose and vanilla, while a regal base of amber, musk, and sandalwood lingers like a signature. It is a velvety, magnetic masterpiece crafted for those who command attention without saying a word.",
+      "notes": {
+        "top": "A smooth, head-turning opening of Jasmine Flower and juicy Peach Nectar, laced with the warm, boozy depth of Rum and a glow of golden Amber. A charismatic introduction that is sweet, bold, and impossible to ignore.",
+        "heart": "A lush heart of Candied Rose and creamy Vanilla, deepened by earthy Patchouli and lifted by the delicate freshness of Lily of the Valley. Romantic, rich, and intoxicating.",
+        "base": "A sensual, long-lasting foundation of resinous Amber, soft White Musk, velvety Vanilla, and warm Sandalwood. A smooth, enveloping finish that leaves an unforgettable trail behind you."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Him",
+      "categories": [
+        "For Him"
+      ],
+      "tags": [],
+      "price": 599,
+      "compareAtPrice": 699,
+      "variants": [
+        {
+          "id": "1160",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-gokymx.webp",
+        "/images/zaheed/mr-rizz-for-him-zaheed-perfumes-2-2f5b2.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/mr-rizz-for-him-zaheed-perfumes/"
+    },
+    {
+      "id": "1123",
+      "title": "Most Wanted | For Him | Zaheed Perfumes",
+      "slug": "most-wanted-for-him-zaheed-perfumes",
+      "description": "TOP NOTES (First Impression) A bold and commanding opening of rich Agarwood (Oudh), intertwined with the smooth, exotic elegance of Brazilian Rosewood. A regal introduction that exudes confidence, depth, and sophistication. HEART NOTES (Heart) A warm, indulgent heart of freshly grated Nutmeg, beautifully drizzled with a rich, golden wave of sweet Caramel. An irresistible blend of aromatic spice and decadent sweetness that creates an alluring warmth. BASE NOTES (Lasting Scent) A deeply sensual and captivating foundation of creamy Vanilla, oceanic Ambergris, and soft, warm Musk. A smooth, enveloping finish that leaves behind an unforgettable trail of luxurious warmth. When to Wear It Most Wanted is a bold, sophisticated, and irresistibly warm fragrance that wraps around you with an aura of understated luxury and masculine elegance. Season: The ultimate choice for Fall, Winter, and cooler evenings when its rich woody warmth and indulgent sweetness truly shine. Occasion: Perfect for cozy date nights, high-end evening events, formal gatherings, or whenever you want to leave a trail of sophisticated warmth and sweetness in your wake. Why You&#8217;ll Love It The Ultimate Statement of Sophistication: The powerful combination of dark Agarwood, exotic Rosewood, and a smooth Caramel heart creates a distinctive fragrance that commands attention. Its perfect balance of woody intensity, aromatic spice, and sweetness makes it effortlessly captivating. Gourmand-Woody Longevity: Driven by a luxurious foundation of Ambergris, Vanilla, and Musk, Most Wanted develops into a beautifully rich and enveloping scent. Its decadent warmth lingers on the skin, projecting an inviting aura that leaves a memorable impression for hours.",
+      "shortDescription": "The Scent Profile Embark on a journey of pure decadence with African Oudh, a fragrance that redefines exotic luxury. This scent beautifully contrasts the deep, majestic mystery of rare woods with a rich, molten sweetness. It is an intoxicating, velvety masterpiece crafted for those who want to exude an aura of warmth, royalty, and irresistible temptation.",
+      "notes": {
+        "top": "A bold and commanding opening of rich Agarwood (Oudh), intertwined with the smooth, exotic elegance of Brazilian Rosewood. A regal introduction that exudes confidence, depth, and sophistication.",
+        "heart": "A warm, indulgent heart of freshly grated Nutmeg, beautifully drizzled with a rich, golden wave of sweet Caramel. An irresistible blend of aromatic spice and decadent sweetness that creates an alluring warmth.",
+        "base": "A deeply sensual and captivating foundation of creamy Vanilla, oceanic Ambergris, and soft, warm Musk. A smooth, enveloping finish that leaves behind an unforgettable trail of luxurious warmth."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Him",
+      "categories": [
+        "For Him"
+      ],
+      "tags": [],
+      "price": 149,
+      "compareAtPrice": 199,
+      "variants": [
+        {
+          "id": "1124",
+          "title": "10-ml",
+          "price": 149,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "1126",
+          "title": "30-ml",
+          "price": 399,
+          "compareAtPrice": 499,
+          "available": true
+        },
+        {
+          "id": "1127",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-x0d7ou.png",
+        "/images/zaheed/most-wanted-for-him-zaheed-perfumes-2-4cjb3.png",
+        "/images/zaheed/most-wanted-for-him-zaheed-perfumes-3-i28um1.png",
+        "/images/zaheed/most-wanted-for-him-zaheed-perfumes-4-25ooz1.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/most-wanted-for-him-zaheed-perfumes/"
+    },
+    {
+      "id": "637",
+      "title": "Gift Set",
+      "slug": "gift-set",
+      "description": "",
+      "shortDescription": "",
+      "notes": {
+        "top": "",
+        "heart": "",
+        "base": ""
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "Gift Set",
+      "categories": [
+        "Gift Set"
+      ],
+      "tags": [],
+      "price": 799,
+      "compareAtPrice": null,
+      "variants": [],
+      "images": [
+        "/images/zaheed/gift-set-1-a5h1mj.webp",
+        "/images/zaheed/gift-set-2-1g0rw8.webp",
+        "/images/zaheed/gift-set-3-4p0qop.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/gift-set/"
+    },
+    {
+      "id": "547",
+      "title": "African Oudh | For Him | Zaheed Perfumes",
+      "slug": "african-oudh",
+      "description": "Top Notes : A grand and regal opening of rich Agarwood (Oudh) intertwined with the smooth, exotic elegance of Brazilian Rosewood. Heart Notes: A warm, comforting core of freshly grated Nutmeg drizzled in a rich, golden wave of sweet Caramel. Base Notes: A deeply addictive, sensual foundation of creamy Vanilla, oceanic Ambergris, and a soft trail of warm Musk. When to Wear It African Oudh is a rich, comforting, and opulent fragrance that wraps around you like a luxury cashmere blanket. Season: The ultimate weapon for Fall, Winter, and cooler evenings. Occasion: Perfect for cozy date nights, high-end evening events, formal gatherings, or whenever you want to leave a trail of sophisticated sweetness in your wake. Why You’ll Love It The Ultimate Compliment Magnet: The combination of dark, sophisticated woods layered under a smooth caramel-vanilla heart makes this fragrance completely irresistible. It strikes the perfect balance between power and sweetness, drawing people in effortlessly. Gourmand-Woody Longevity: Driven by a powerhouse base of Ambergris and Vanilla, African Oudh boasts incredible staying power. The decadent sweetness clings beautifully to the skin, projecting a warm, inviting aura that lasts for hours. Richly Sweet. Royally Dark.",
+      "shortDescription": "The Scent Profile Embark on a journey of pure decadence with African Oudh, a fragrance that redefines exotic luxury. This scent beautifully contrasts the deep, majestic mystery of rare woods with a rich, molten sweetness. It is an intoxicating, velvety masterpiece crafted for those who want to exude an aura of warmth, royalty, and irresistible temptation.",
+      "notes": {
+        "top": "A grand and regal opening of rich Agarwood (Oudh) intertwined with the smooth, exotic elegance of Brazilian Rosewood.",
+        "heart": "A warm, comforting core of freshly grated Nutmeg drizzled in a rich, golden wave of sweet Caramel.",
+        "base": "A deeply addictive, sensual foundation of creamy Vanilla, oceanic Ambergris, and a soft trail of warm Musk."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Him",
+      "categories": [
+        "For Him"
+      ],
+      "tags": [],
+      "price": 149,
+      "compareAtPrice": 199,
+      "variants": [
+        {
+          "id": "548",
+          "title": "10-ml",
+          "price": 149,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "672",
+          "title": "20-ml",
+          "price": 189,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "549",
+          "title": "30-ml",
+          "price": 399,
+          "compareAtPrice": 499,
+          "available": true
+        },
+        {
+          "id": "550",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-rbwei5.webp",
+        "/images/zaheed/african-oudh-2-hmj433.webp",
+        "/images/zaheed/african-oudh-3-xzud1x.webp",
+        "/images/zaheed/african-oudh-4-sj1cmt.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/african-oudh/"
+    },
+    {
+      "id": "539",
+      "title": "Seduction Flare",
+      "slug": "seduction-flare",
+      "description": "Top Notes: A smooth, captivating opening of aromatic Lavender and refreshing Mint, instantly awakening the senses. Heart Notes: A warm, melting core of rich, golden Honey paired with the sophisticated depth of Iris. Base Notes: A heavy, seductive trail of sweet Vanilla, dark Benzoin, Tonka Bean, and a smoky touch of Tobacco. When to Wear It Seduction Flare is a powerhouse fragrance that thrives in the cold and truly comes alive after dark. Season: The ultimate weapon for Late Autumn and Winter. Occasion: Built for nightlife, clubbing, exclusive parties, and intimate date nights where you want to leave an unforgettable impression. Why You’ll Love It The Ultimate Compliment Magnet: This fragrance is unapologetically loud and mesmerizing. The sweet, ambery-honey trail is highly attractive to those around you, making it an absolute magnet for attention. Nuclear Performance: Seduction Flare is engineered for maximum projection and beast-mode longevity. A few sprays will easily cut through the coldest night air and last on your skin until the next morning. Ignite the Night. Unleash the Desire.",
+      "shortDescription": "The Scent Profile Ignite the room with Seduction Flare, an intensely rich, magnetic fragrance designed for the man who rules the night. This scent is the epitome of liquid gold—a burning, decadent blend of deep sweetness, aromatic freshness, and a dangerously addictive heat that pulls everyone closer.",
+      "notes": {
+        "top": "A smooth, captivating opening of aromatic Lavender and refreshing Mint, instantly awakening the senses.",
+        "heart": "A warm, melting core of rich, golden Honey paired with the sophisticated depth of Iris.",
+        "base": "A heavy, seductive trail of sweet Vanilla, dark Benzoin, Tonka Bean, and a smoky touch of Tobacco."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Him",
+      "categories": [
+        "For Him"
+      ],
+      "tags": [],
+      "price": 149,
+      "compareAtPrice": 199,
+      "variants": [
+        {
+          "id": "540",
+          "title": "10-ml",
+          "price": 149,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "673",
+          "title": "20-ml",
+          "price": 179,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "541",
+          "title": "30-ml",
+          "price": 399,
+          "compareAtPrice": 499,
+          "available": true
+        },
+        {
+          "id": "542",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-u7mt2l.webp",
+        "/images/zaheed/seduction-flare-2-v43yhh.webp",
+        "/images/zaheed/seduction-flare-3-ki9inj.webp",
+        "/images/zaheed/seduction-flare-4-anucvw.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/seduction-flare/"
+    },
+    {
+      "id": "531",
+      "title": "Aqua rush",
+      "slug": "aqua-rush",
+      "description": "Top Notes: A vibrant burst of crisp Apple, juicy Bergamot, and sun-ripened Plum, spiked with a spicy kick of Cinnamon. Heart Notes: An invigorating marine breeze of Watery Accord, infused with the clean elegance of Orange Blossom and herbaceous Cardamom. Base Notes : A deeply sensual, long-lasting trail of rich Ambergris, earthy Patchouli, Driftwood, and warm Musk. When to Wear It Aqua Rush is the ultimate signature summer scent, but its unique spicy-sweet undertones give it incredible versatility. Season: Perfect for Spring and scorching Summer days. Occasion: Ideal for casual day wear, high-energy gym sessions, beach outings, and vibrant summer nights out. Why You’ll Love It The Ultimate Compliment Magnet: Built on an irresistible fragrance DNA famous for turning heads, Aqua Rush is engineered to project. Expect people to stop and ask what you&#8217;re wearing. Beast-Mode Performance: Don&#8217;t let the &#8220;Aqua&#8221; fool you—the heavy infusion of Ambergris ensures this fresh fragrance clings to your skin and lasts from morning well into the night. Experience the Rush. Command the Room.",
+      "shortDescription": "The Scent Profile Dive into an overwhelming wave of freshness with Aqua Rush, a fragrance crafted for the modern man who commands attention. Aqua Rush perfectly blends an adventurous aquatic energy with a magnetic, seductive warmth.",
+      "notes": {
+        "top": "A vibrant burst of crisp Apple, juicy Bergamot, and sun-ripened Plum, spiked with a spicy kick of Cinnamon.",
+        "heart": "An invigorating marine breeze of Watery Accord, infused with the clean elegance of Orange Blossom and herbaceous Cardamom.",
+        "base": "A deeply sensual, long-lasting trail of rich Ambergris, earthy Patchouli, Driftwood, and warm Musk."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Him",
+      "categories": [
+        "For Him"
+      ],
+      "tags": [],
+      "price": 149,
+      "compareAtPrice": 199,
+      "variants": [
+        {
+          "id": "532",
+          "title": "10-ml",
+          "price": 149,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "674",
+          "title": "20-ml",
+          "price": 179,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "533",
+          "title": "30-ml",
+          "price": 399,
+          "compareAtPrice": 499,
+          "available": true
+        },
+        {
+          "id": "534",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-878vxq.webp",
+        "/images/zaheed/aqua-rush-2-1i4ehc.webp",
+        "/images/zaheed/aqua-rush-3-hwm6cs.webp",
+        "/images/zaheed/aqua-rush-4-fferta.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/aqua-rush/"
+    },
+    {
+      "id": "457",
+      "title": "Purple oudh",
+      "slug": "purple-oudh",
+      "description": "Top Notes: A dazzling, energetic opening of zesty Orange mixed with a sharp kick of fresh Pink Pepper. Heart Notes: A warm, invigorating layer of spicy Saffron that adds a luxurious, leathery texture to the scent. Base Notes: A smooth, refined, and clean Oud Accord that lingers beautifully without ever becoming overwhelming. When to Wear It Purple Oud is an incredibly versatile and sophisticated fragrance that brings a touch of high-end luxury to any setting. Season: Exceptionally well-suited for Spring, Autumn, and cooler Summer evenings. Occasion: The perfect choice for formal business meetings, upscale daytime events, stylish social gatherings, or whenever you want to project effortless confidence and class. Why You’ll Love It The Ultimate Compliment Magnet: Unlike heavy, polarizing oud fragrances, Purple Oud is smooth, airy, and instantly appealing. Its unique combination of bright citrus and clean wood creates an intriguing trail that fetches non-stop compliments. Effortless Elegance: This scent offers a rare balance—it is deeply sophisticated and luxurious while remaining entirely fresh, crisp, and wearable all day long. Brightly Bold. Regally Refined.",
+      "shortDescription": "The Scent Profile Experience a brilliant, modern reinterpretation of luxury with Purple Oud, a fragrance that strips away the heavy, traditional darkness of Eastern woods and infuses it with a vibrant, sparkling energy. This is a bright, sophisticated woody masterpiece that balances the regal mystique of oud with a sharp, refreshing burst of spice and citrus.",
+      "notes": {
+        "top": "A dazzling, energetic opening of zesty Orange mixed with a sharp kick of fresh Pink Pepper.",
+        "heart": "A warm, invigorating layer of spicy Saffron that adds a luxurious, leathery texture to the scent.",
+        "base": "A smooth, refined, and clean Oud Accord that lingers beautifully without ever becoming overwhelming."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Him",
+      "categories": [
+        "For Him"
+      ],
+      "tags": [],
+      "price": 149,
+      "compareAtPrice": 199,
+      "variants": [
+        {
+          "id": "460",
+          "title": "10-ml",
+          "price": 149,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "675",
+          "title": "20-ml",
+          "price": 179,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "458",
+          "title": "30-ml",
+          "price": 399,
+          "compareAtPrice": 499,
+          "available": true
+        },
+        {
+          "id": "459",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-6oovdl.webp",
+        "/images/zaheed/purple-oudh-3-ge25sn.webp",
+        "/images/zaheed/purple-oudh-2-30of1h.webp",
+        "/images/zaheed/purple-oudh-4-exiv8i.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/purple-oudh/"
+    },
+    {
+      "id": "134",
+      "title": "Velvet Muse",
+      "slug": "velvet-muse",
+      "description": "Top Notes: A rich, tantalizing opening of smooth Chocolate, juicy Bergamot, crisp Apple, and the clean, bracing freshness of Juniper Berries. Heart Notes: An aromatic and sophisticated core of French Lavender and fresh Geranium, brightened by a splash of tangy Grapefruit and laced with more indulgent Chocolate. Base Notes: A dark, luxurious foundation of earthy Patchouli, creamy Tonka Bean, and structural Cedarwood that anchors the scent with masculine depth. When to Wear It Velvet Muse was intentionally designed with zero boundaries. It is the definitive &#8220;anytime, anywhere&#8221; fragrance that adapts perfectly to your environment. Season: A true 365-day signature scent that performs beautifully across Spring, Summer, Autumn, and Winter. Occasion: Whether you are crushing a morning workout, leading a corporate boardroom meeting, running casual errands, or heading out for an upscale date night—Velvet Muse is always the perfect choice. Why You’ll Love It The Ultimate Compliment Magnet: As our top-selling fragrance, Velvet Muse has earned its crown for a reason. The unique twist of smooth chocolate running through clean lavender and crisp fruits creates a universally loved, highly magnetic trail that guarantees head-turns and non-stop questions. Polished, All-Day Versatility: While the opening is fresh and inviting, the fragrance is anchored by a deep, resinous base of patchouli, cedar, and tonka bean. This ensures it projects consistently and maintains its sophisticated, clean, yet cozy profile on your skin from morning well into the night. The Signature of Zaheed Perfumes. Your Everyday Luxury.",
+      "shortDescription": "The Scent Profile Step into the spotlight with Velvet Muse, the undisputed #1 best-selling fragrance and signature scent of Zaheed Perfumes. This masterpiece is engineered to be the ultimate olfactive chameleon, striking a flawless, universal balance between vibrant freshness and a dark, indulgent warmth. By seamlessly blending crisp fruits and aromatic herbs with a rich, velvety core of decadent chocolate, Velvet Muse offers an effortlessly smooth, incredibly premium experience that is instantly captivating to anyone who smells it.",
+      "notes": {
+        "top": "A rich, tantalizing opening of smooth Chocolate, juicy Bergamot, crisp Apple, and the clean, bracing freshness of Juniper Berries.",
+        "heart": "An aromatic and sophisticated core of French Lavender and fresh Geranium, brightened by a splash of tangy Grapefruit and laced with more indulgent Chocolate.",
+        "base": "A dark, luxurious foundation of earthy Patchouli, creamy Tonka Bean, and structural Cedarwood that anchors the scent with masculine depth."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Him",
+      "categories": [
+        "For Him"
+      ],
+      "tags": [],
+      "price": 149,
+      "compareAtPrice": 199,
+      "variants": [
+        {
+          "id": "137",
+          "title": "10-ml",
+          "price": 149,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "676",
+          "title": "20-ml",
+          "price": 179,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "135",
+          "title": "30-ml",
+          "price": 399,
+          "compareAtPrice": 499,
+          "available": true
+        },
+        {
+          "id": "136",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-tkb6k.webp",
+        "/images/zaheed/velvet-muse-3-uc9zrx.webp",
+        "/images/zaheed/velvet-muse-2-8vsz8i.webp",
+        "/images/zaheed/velvet-muse-4-pbhbma.webp"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/velvet-muse/"
+    },
+    {
+      "id": "104",
+      "title": "Peach kiss",
+      "slug": "peach-kiss",
+      "description": "Top Notes: An explicit burst of juicy Peche de Vigne (Vine Peach) and Sicilian Blood Orange, laced with a subtle hint of spicy Cardamom. Heart Notes: A rich, heady core of Heliotrope and Davana Oil, infused with a splash of boozy, intoxicating Rum and Cognac. Base Notes: A deeply addictive, velvety base of Sandalwood, Benzoin, Cashmeran, and warm Vanilla, anchored by earthy Patchouli. When to Wear It Peach Kiss is an opulent, statement-making fragrance that demands to be noticed, making it a perfect signature for those who love to stand out. Season: Exceptionally beautiful in Fall and Winter, though it makes a stunning, seductive statement on warm Summer nights. Occasion: Best suited for intimate date nights, evening galas, high-end lounge outings, or whenever you want to exude an aura of luxury and mystery. Why You’ll Love It The Ultimate Compliment Magnet: This fragrance thrives on intrigue. Its complex blend of boozy, sweet, and woody notes creates an intoxicating trail that naturally draws people closer. Rich, Velvety Longevity: Peach Kiss is formulated to linger. The heavy, resinous base notes ensure the juicy peach remains sophisticated and stays on your skin for hours, evolving beautifully over time. Sip the Sweetness. Embrace the Temptation.",
+      "shortDescription": "The Scent Profile Indulge in the dark, intoxicating allure of Peach Kiss, a fragrance that captures the peak of luscious, sun-drenched fruit dripping with a mysterious, sensual edge. Far from a simple sweet scent, Peach Kiss is a bold, sophisticated masterpiece that balances succulent sweetness with a provocative, smoky warmth.",
+      "notes": {
+        "top": "An explicit burst of juicy Peche de Vigne (Vine Peach) and Sicilian Blood Orange, laced with a subtle hint of spicy Cardamom.",
+        "heart": "A rich, heady core of Heliotrope and Davana Oil, infused with a splash of boozy, intoxicating Rum and Cognac.",
+        "base": "A deeply addictive, velvety base of Sandalwood, Benzoin, Cashmeran, and warm Vanilla, anchored by earthy Patchouli."
+      },
+      "vendor": "Zaheed Perfumes",
+      "productType": "For Her",
+      "categories": [
+        "For Her"
+      ],
+      "tags": [],
+      "price": 149,
+      "compareAtPrice": 199,
+      "variants": [
+        {
+          "id": "105",
+          "title": "10-ml",
+          "price": 149,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "677",
+          "title": "20-ml",
+          "price": 179,
+          "compareAtPrice": 199,
+          "available": true
+        },
+        {
+          "id": "106",
+          "title": "30-ml",
+          "price": 399,
+          "compareAtPrice": 499,
+          "available": true
+        },
+        {
+          "id": "107",
+          "title": "50-ml",
+          "price": 599,
+          "compareAtPrice": 699,
+          "available": true
+        }
+      ],
+      "images": [
+        "/images/zaheed/brand-oq1034.png",
+        "/images/zaheed/peach-kiss-2-4ncgix.webp",
+        "/images/zaheed/peach-kiss-3-us81vh.webp",
+        "/images/zaheed/peach-kiss-4-n84ba3.jpg"
+      ],
+      "sourceUrl": "https://zaheedperfumes.com/product/peach-kiss/"
+    }
+  ],
+  "totalImagesDownloaded": 49
+}
