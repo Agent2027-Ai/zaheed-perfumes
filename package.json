@@ -11,11 +11,10 @@
     "db:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@netlify/database": "^2.0.4",
     "@prisma/client": "^6.2.1",
     "bcryptjs": "^2.4.3",
     "lucide-react": "^0.468.0",
-    "next": "15.1.6",
+    "next": "^15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
