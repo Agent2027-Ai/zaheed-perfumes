@@ -115,7 +115,7 @@ export function StoreHeader() {
       </div>
 
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur-md"
+        className="sticky top-0 z-40 border-b"
         style={{ background: "var(--nav-bg)", borderColor: "var(--border)" }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -292,7 +292,7 @@ export function StoreHeader() {
       {/* Sticky Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t backdrop-blur-md md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t md:hidden"
         style={{ background: "var(--nav-bg)", borderColor: "var(--border)" }}
       >
         <Link

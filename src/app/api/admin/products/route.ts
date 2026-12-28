@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 
@@ -82,6 +83,8 @@ export async function POST(req: Request) {
       include: { variants: true },
     });
 
+    revalidatePath("/");
+    revalidatePath(`/product/${created.slug}`);
     return NextResponse.json({ product: { ...created, images } }, { status: 201 });
   } catch (err) {
     console.error("Create product error:", err);

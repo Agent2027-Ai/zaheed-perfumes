@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 
@@ -55,6 +56,8 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
       images = [];
     }
 
+    revalidatePath("/");
+    revalidatePath(`/product/${updated.slug}`);
     return NextResponse.json({ product: { ...updated, images } });
   } catch (err) {
     console.error("Update product error:", err);
@@ -69,6 +72,8 @@ export async function DELETE(_req: Request, context: { params: Promise<{ id: str
   try {
     const { id } = await context.params;
     await prisma.product.delete({ where: { id } });
+    revalidatePath("/");
+    revalidatePath("/product/[slug]", "page");
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete fragrance" }, { status: 500 });

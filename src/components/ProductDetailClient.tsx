@@ -166,7 +166,7 @@ export function ProductDetailClient({
         {/* Image Gallery */}
         <div className="lg:col-span-6">
           <div className="studio-frame overflow-hidden rounded-2xl border" style={{ borderColor: "var(--border)" }}>
-            <img src={activeImg} alt={product.title} className="aspect-square w-full object-cover" />
+            <img src={activeImg} alt={product.title} fetchPriority="high" decoding="async" className="aspect-square w-full object-cover" />
           </div>
           {images.length > 1 && (
             <div className="mt-3 grid grid-cols-4 gap-3">
@@ -180,7 +180,7 @@ export function ProductDetailClient({
                     opacity: activeImg === src ? 1 : 0.7,
                   }}
                 >
-                  <img src={src} alt={`${product.title} view ${i + 1}`} className="aspect-square w-full object-cover" />
+                  <img src={src} alt={`${product.title} view ${i + 1}`} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
                 </button>
               ))}
             </div>

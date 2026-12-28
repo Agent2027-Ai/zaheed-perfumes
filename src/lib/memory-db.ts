@@ -1,5 +1,7 @@
-import bcrypt from "bcryptjs";
 import catalogData from "../../data/zaheed-catalog.json";
+
+const ADMIN_PASS_HASH = "$2a$08$htHBUOAJvcLNo0grqRmPjOI7mTb64wDsEp4dmi7uCEu3tfGkYoGwO";
+const CUSTOMER_PASS_HASH = "$2a$08$tSg6M.PyvOW9dgyrP2y7zO.xaFZrB3H6pK3TfO.9Ko5CQbRowZVvO";
 
 type RecordObj = Record<string, unknown>;
 
@@ -130,7 +132,7 @@ function createInitialState(): StoreState {
       name: "Zaheed Admin",
       email: "admin@zaheedperfumes.com",
       phone: "+91 86938 23006",
-      password: bcrypt.hashSync("admin123", 8),
+      password: ADMIN_PASS_HASH,
       role: "ADMIN",
       address: "Near Sunni Jama Masjid, Bandra Plot, Jogeshwari East",
       city: "Mumbai",
@@ -142,7 +144,7 @@ function createInitialState(): StoreState {
       name: "Ayaan Shaikh",
       email: "ayaan@example.com",
       phone: "+91 98201 44510",
-      password: bcrypt.hashSync("customer123", 8),
+      password: CUSTOMER_PASS_HASH,
       role: "CUSTOMER",
       address: "Bandra West, Pali Hill",
       city: "Mumbai",

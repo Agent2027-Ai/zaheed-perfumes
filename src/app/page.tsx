@@ -14,7 +14,7 @@ import {
   AtelierSealIcon,
 } from "@/components/LuxuryIcons";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function HomePage() {
   const rawProducts = await prisma.product.findMany({

@@ -17,7 +17,7 @@
   --gold-gradient: linear-gradient(135deg, #e5c667 0%, #c9a233 100%);
   --text: #f5f0e6;
   --text-muted: #aba190;
-  --nav-bg: rgba(10, 9, 8, 0.88);
+  --nav-bg: rgba(10, 9, 8, 0.96);
   --btn-bg: #d4af37;
   --btn-hover: #e3c154;
   --btn-text: #0a0908;
@@ -42,7 +42,7 @@
   --gold-gradient: linear-gradient(135deg, #a87b1a 0%, #8c6512 100%);
   --text: #1b1712;
   --text-muted: #5c5345;
-  --nav-bg: rgba(249, 246, 240, 0.92);
+  --nav-bg: rgba(249, 246, 240, 0.97);
   --btn-bg: #1b1712;
   --btn-hover: #312a20;
   --btn-text: #f9f6f0;
