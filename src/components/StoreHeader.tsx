@@ -31,7 +31,7 @@ interface SearchHit {
 
 export function StoreHeader() {
   const pathname = usePathname();
-  const { theme, toggleTheme, cartCount, setCartOpen } = useApp();
+  const { theme, toggleTheme, cartCount, cartOpen, setCartOpen } = useApp();
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -298,7 +298,7 @@ export function StoreHeader() {
         <Link
           href="/"
           className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
-          style={{ color: pathname === "/" ? "var(--gold)" : "var(--text-muted)" }}
+          style={{ color: !cartOpen && pathname === "/" ? "var(--gold)" : "var(--text-muted)" }}
         >
           <Home className="h-4 w-4" aria-hidden="true" />
           Shop
@@ -306,7 +306,7 @@ export function StoreHeader() {
         <Link
           href="/discovery-pack"
           className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
-          style={{ color: pathname === "/discovery-pack" ? "var(--gold)" : "var(--text-muted)" }}
+          style={{ color: !cartOpen && pathname === "/discovery-pack" ? "var(--gold)" : "var(--text-muted)" }}
         >
           <Gift className="h-4 w-4" aria-hidden="true" />
           Hamper
@@ -314,7 +314,7 @@ export function StoreHeader() {
         <Link
           href="/scent-finder"
           className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
-          style={{ color: pathname === "/scent-finder" ? "var(--gold)" : "var(--text-muted)" }}
+          style={{ color: !cartOpen && pathname === "/scent-finder" ? "var(--gold)" : "var(--text-muted)" }}
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           Quiz
@@ -322,8 +322,8 @@ export function StoreHeader() {
         <button
           type="button"
           onClick={() => setCartOpen(true)}
-          className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
-          style={{ color: "var(--gold)" }}
+          className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors"
+          style={{ color: cartOpen || pathname === "/checkout" ? "var(--gold)" : "var(--text)" }}
         >
           <BoutiqueBagIcon className="h-4 w-4" aria-hidden="true" />
           <span className="tabular-nums">Bag ({cartCount})</span>
@@ -331,7 +331,7 @@ export function StoreHeader() {
         <Link
           href="/account"
           className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
-          style={{ color: pathname === "/account" ? "var(--gold)" : "var(--text-muted)" }}
+          style={{ color: !cartOpen && pathname === "/account" ? "var(--gold)" : "var(--text-muted)" }}
         >
           <User className="h-4 w-4" aria-hidden="true" />
           Account
