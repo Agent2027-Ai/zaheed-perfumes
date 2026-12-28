@@ -323,7 +323,7 @@ export function StoreHeader() {
           type="button"
           onClick={() => setCartOpen(true)}
           className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors"
-          style={{ color: cartOpen || pathname === "/checkout" ? "var(--gold)" : "var(--text)" }}
+          style={{ color: cartOpen || pathname === "/checkout" ? "var(--gold)" : "var(--text-muted)" }}
         >
           <BoutiqueBagIcon className="h-4 w-4" aria-hidden="true" />
           <span className="tabular-nums">Bag ({cartCount})</span>
