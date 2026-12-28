@@ -103,6 +103,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
     });
   };
 
+  useEffect(() => {
+    if (!cartOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCartOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [cartOpen]);
+
   // Load 10ml pocket spray upsells when cart opens
   useEffect(() => {
     if (!cartOpen || upsells.length > 0) return;
@@ -198,57 +207,68 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
       {/* Slide-Over Cart Drawer */}
       {cartOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Shopping bag"
+          onClick={() => setCartOpen(false)}
+          className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
+        >
           <div
+            onClick={(e) => e.stopPropagation()}
             className="flex h-full w-full max-w-md flex-col border-l"
-            style={{ background: "var(--bg-card)", borderColor: "var(--border-strong)" }}
+            style={{ background: "var(--bg-card)", borderColor: "var(--border-strong)", boxShadow: "var(--shadow)" }}
           >
             <div
               className="flex items-center justify-between border-b px-6 py-4"
               style={{ borderColor: "var(--border)" }}
             >
-              <div className="flex items-center gap-2">
-                <ShoppingBag className="h-5 w-5" style={{ color: "var(--gold)" }} />
-                <h2 className="font-serif text-2xl gold-text">Your Bag ({cartCount})</h2>
+              <div className="flex items-center gap-2.5">
+                <ShoppingBag className="h-5 w-5" style={{ color: "var(--gold)" }} aria-hidden="true" />
+                <h2 className="tabular-nums font-serif text-2xl font-medium" style={{ color: "var(--text)" }}>
+                  Your Bag ({cartCount})
+                </h2>
               </div>
               <button
+                type="button"
                 onClick={() => setCartOpen(false)}
-                className="rounded-full p-2"
-                style={{ color: "var(--gold)" }}
+                className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)]"
+                style={{ color: "var(--text-muted)" }}
                 aria-label="Close bag"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* 3-Tier Golden Rewards Bar (AOV Booster) */}
-            <div className="border-b px-6 py-3.5" style={{ borderColor: "var(--border)" }}>
-              <div className="mb-1.5 text-xs">
+            <div className="border-b px-6 py-4" style={{ borderColor: "var(--border)" }}>
+              <div className="mb-2 text-xs leading-relaxed">
                 {afterHamper >= 1499 ? (
-                  <span className="font-semibold" style={{ color: "var(--gold)" }}>
-                    ✦ All 3 VIP Rewards Unlocked: Free Shipping, Free Mystery 10ml & ₹100 Off!
+                  <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: "var(--gold)" }}>
+                    <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    All 3 VIP Rewards unlocked: Free Shipping, Free Mystery 10ml & ₹100 Off.
                   </span>
                 ) : afterHamper >= 999 ? (
                   <span style={{ color: "var(--text-muted)" }}>
-                    Free 10ml Mystery Spray unlocked! Add <strong style={{ color: "var(--gold)" }}>₹{1499 - afterHamper}</strong> for ₹100 Off
+                    Free 10ml Mystery Spray unlocked. Add <strong className="tabular-nums" style={{ color: "var(--gold)" }}>₹{1499 - afterHamper}</strong> for ₹100 Off.
                   </span>
                 ) : afterHamper >= 499 ? (
                   <span style={{ color: "var(--text-muted)" }}>
-                    Free Shipping unlocked! Add <strong style={{ color: "var(--gold)" }}>₹{999 - afterHamper}</strong> for a Free 10ml Mystery Spray
+                    Free Shipping unlocked. Add <strong className="tabular-nums" style={{ color: "var(--gold)" }}>₹{999 - afterHamper}</strong> for a Free 10ml Mystery Spray.
                   </span>
                 ) : (
                   <span style={{ color: "var(--text-muted)" }}>
-                    Add <strong style={{ color: "var(--gold)" }}>₹{499 - afterHamper}</strong> for Free Shipping
+                    Add <strong className="tabular-nums" style={{ color: "var(--gold)" }}>₹{499 - afterHamper}</strong> for Complimentary Shipping.
                   </span>
                 )}
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ background: "var(--bg-elevated)" }}>
+              <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ background: "var(--bg-subtle)" }}>
                 <div
                   className="h-full rounded-full transition-all duration-500"
-                  style={{ width: `${tierProgressPct}%`, background: "var(--gold-gradient)" }}
+                  style={{ width: `${tierProgressPct}%`, background: "var(--gold)" }}
                 />
               </div>
-              <div className="mt-1.5 flex justify-between text-[10px] font-semibold" style={{ color: "var(--text-muted)" }}>
+              <div className="tabular-nums mt-2 flex justify-between text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>
                 <span style={{ color: afterHamper >= 499 ? "var(--gold)" : undefined }}>₹499 Free Ship</span>
                 <span style={{ color: afterHamper >= 999 ? "var(--gold)" : undefined }}>₹999 Free 10ml</span>
                 <span style={{ color: afterHamper >= 1499 ? "var(--gold)" : undefined }}>₹1499 ₹100 Off</span>
@@ -295,18 +315,22 @@ export function Providers({ children }: { children: React.ReactNode }) {
                         <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                           {item.variantName} • ₹{item.price}
                         </p>
-                        <div className="mt-2 flex items-center gap-2">
+                        <div className="mt-2.5 flex items-center gap-2">
                           <button
+                            type="button"
                             onClick={() => updateQty(item.productId, item.variantId, -1)}
-                            className="h-6 w-6 rounded border text-xs font-bold"
+                            aria-label={`Decrease quantity of ${item.title}`}
+                            className="flex h-8 w-8 items-center justify-center rounded-md border text-xs font-bold transition-colors hover:border-[var(--gold)]"
                             style={{ borderColor: "var(--border-strong)", color: "var(--gold)" }}
                           >
                             -
                           </button>
-                          <span className="text-xs font-semibold">{item.quantity}</span>
+                          <span className="tabular-nums min-w-[20px] text-center text-xs font-semibold">{item.quantity}</span>
                           <button
+                            type="button"
                             onClick={() => updateQty(item.productId, item.variantId, 1)}
-                            className="h-6 w-6 rounded border text-xs font-bold"
+                            aria-label={`Increase quantity of ${item.title}`}
+                            className="flex h-8 w-8 items-center justify-center rounded-md border text-xs font-bold transition-colors hover:border-[var(--gold)]"
                             style={{ borderColor: "var(--border-strong)", color: "var(--gold)" }}
                           >
                             +

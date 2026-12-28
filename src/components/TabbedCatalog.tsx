@@ -45,17 +45,20 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
         className="mb-5 flex flex-col items-center justify-between gap-4 border-b pb-3 sm:flex-row"
         style={{ borderColor: "var(--border)" }}
       >
-        <div className="flex flex-wrap justify-center gap-6 sm:justify-start">
+        <div role="tablist" aria-label="Fragrance categories" className="flex flex-wrap justify-center gap-6 sm:justify-start">
           {tabs.map((t) => {
             const active = activeTab === t.id && activeNote === "ALL";
             return (
               <button
                 key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => {
                   setActiveTab(t.id);
                   setActiveNote("ALL");
                 }}
-                className="border-b pb-2 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors"
+                className="tabular-nums border-b-2 pb-2 text-xs font-medium tracking-[0.06em] transition-colors hover:opacity-90"
                 style={{
                   borderColor: active ? "var(--gold)" : "transparent",
                   color: active ? "var(--gold)" : "var(--text-muted)",
@@ -67,31 +70,30 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
           })}
         </div>
 
-        <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.18em]">
-          <Link href="/compare" className="underline underline-offset-4" style={{ color: "var(--text-muted)" }}>
+        <div className="flex items-center gap-5 text-xs font-medium">
+          <Link href="/compare" className="underline transition-opacity hover:opacity-80" style={{ color: "var(--text-muted)" }}>
             Compare 2 Scents
           </Link>
-          <Link href="/shop" className="underline underline-offset-4" style={{ color: "var(--gold)" }}>
-            Full Vault
+          <Link href="/shop" className="underline transition-opacity hover:opacity-80" style={{ color: "var(--gold)" }}>
+            View Full Vault
           </Link>
         </div>
       </div>
 
-      {/* Tap-a-Note Interactive Scent Filter Bar */}
-      <div className="mb-7 flex items-center gap-2 overflow-x-auto pb-1">
-        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--text-muted)" }}>
-          Tap a Note:
-        </span>
+      {/* Note Filter Pills */}
+      <div className="mb-8 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by scent note">
         {NOTE_CHIPS.map((chip) => {
           const active = activeNote === chip.id;
           return (
             <button
               key={chip.id}
+              type="button"
+              aria-pressed={active}
               onClick={() => setActiveNote(chip.id)}
-              className="shrink-0 rounded-full border px-3 py-1 text-[11px] font-medium transition-all"
+              className="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
               style={{
                 borderColor: active ? "var(--gold)" : "var(--border)",
-                background: active ? "rgba(212,175,55,0.16)" : "var(--bg-card)",
+                background: active ? "var(--gold-tint)" : "var(--bg-card)",
                 color: active ? "var(--gold)" : "var(--text-muted)",
               }}
             >
@@ -102,8 +104,20 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
       </div>
 
       {list.length === 0 ? (
-        <div className="py-12 text-center text-sm" style={{ color: "var(--text-muted)" }}>
-          No scents matched that note filter.
+        <div className="lux-card py-14 text-center">
+          <p className="text-sm" style={{ color: "var(--text-muted)" }}>
+            No fragrances match this note filter.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveNote("ALL");
+              setActiveTab("ALL");
+            }}
+            className="btn-outline-gold mt-4 px-5 py-2 text-xs"
+          >
+            Show All Fragrances
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">

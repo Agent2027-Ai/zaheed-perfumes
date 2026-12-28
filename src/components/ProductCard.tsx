@@ -37,11 +37,11 @@ export function ProductCard({ product }: { product: StoreProduct }) {
       : 0;
 
   return (
-    <div className="lux-card lux-card-interactive group relative flex flex-col overflow-hidden">
+    <article className="lux-card lux-card-interactive group relative flex flex-col overflow-hidden rounded-xl">
       {/* Studio Gallery Image */}
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-[4/4.4] overflow-hidden bg-white"
+        className="studio-frame block aspect-[4/4.5] overflow-hidden"
       >
         <img
           key={displayImg}
@@ -49,17 +49,24 @@ export function ProductCard({ product }: { product: StoreProduct }) {
           alt={`${product.title} ${activeVar?.label || ""}`}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
 
         {totalStock <= 0 ? (
-          <span className="absolute left-3 top-3 bg-neutral-900 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-white">
-            Sold Out
+          <span
+            className="absolute left-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide"
+            style={{ background: "rgba(10, 9, 8, 0.86)", color: "#f5f0e6" }}
+          >
+            Sold out
           </span>
         ) : discountPct > 0 ? (
           <span
-            className="absolute left-3 top-3 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em]"
-            style={{ background: "var(--bg)", color: "var(--gold)", border: "1px solid var(--border)" }}
+            className="tabular-nums absolute left-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide"
+            style={{
+              background: "rgba(10, 9, 8, 0.82)",
+              color: "#e6c767",
+              borderColor: "rgba(212, 175, 55, 0.35)",
+            }}
           >
             Save {discountPct}%
           </span>
@@ -70,37 +77,35 @@ export function ProductCard({ product }: { product: StoreProduct }) {
       <button
         type="button"
         onClick={() => toggleWishlist(product.id, product.title)}
-        aria-label={saved ? "Remove from Wishlist" : "Save to Wishlist"}
-        className="absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-transform hover:scale-110"
+        aria-label={saved ? `Remove ${product.title} from wishlist` : `Save ${product.title} to wishlist`}
+        aria-pressed={saved}
+        className="absolute right-2.5 top-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-colors hover:border-[var(--gold)]"
         style={{
-          background: "rgba(8,8,10,0.72)",
-          borderColor: saved ? "var(--gold)" : "rgba(255,255,255,0.22)",
-          color: saved ? "var(--gold)" : "#ffffff",
+          background: "rgba(10, 9, 8, 0.72)",
+          borderColor: saved ? "var(--gold)" : "rgba(255, 255, 255, 0.22)",
+          color: saved ? "#e6c767" : "#f5f0e6",
         }}
       >
-        <Heart className={`h-3.5 w-3.5 ${saved ? "fill-current" : ""}`} />
+        <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
       </button>
 
-      {/* Quiet Editorial Card Body */}
+      {/* Card Body */}
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <span
-          className="text-[10px] font-medium uppercase tracking-[0.2em]"
-          style={{ color: "var(--text-muted)" }}
-        >
+        <span className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>
           {product.category}
         </span>
 
         <Link
           href={`/product/${product.slug}`}
-          className="mt-1 line-clamp-1 font-serif text-xl font-normal tracking-normal hover:opacity-75 sm:text-2xl"
+          className="mt-1 line-clamp-1 font-serif text-xl font-medium tracking-tight transition-opacity hover:opacity-80 sm:text-[22px]"
           style={{ color: "var(--text)" }}
         >
           {product.title}
         </Link>
 
-        {/* Minimal Architectural Size Selector */}
+        {/* Pill Size Selector */}
         {sortedVars.length > 1 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={`Bottle sizes for ${product.title}`}>
             {sortedVars.map((v, i) => {
               const active = i === selectedIdx;
               return (
@@ -108,12 +113,13 @@ export function ProductCard({ product }: { product: StoreProduct }) {
                   key={v.id}
                   type="button"
                   onClick={() => setSelectedIdx(i)}
-                  className="border px-2.5 py-1 text-[10px] font-medium tracking-wider transition-colors"
+                  aria-pressed={active}
+                  className="rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors"
                   style={{
-                    borderColor: active ? "var(--text)" : "var(--border)",
-                    background: active ? "var(--text)" : "transparent",
-                    color: active ? "var(--bg)" : "var(--text-muted)",
-                    opacity: v.stock <= 0 ? 0.4 : 1,
+                    borderColor: active ? "var(--gold)" : "var(--border)",
+                    background: active ? "var(--gold-tint)" : "transparent",
+                    color: active ? "var(--gold)" : "var(--text-muted)",
+                    opacity: v.stock <= 0 ? 0.45 : 1,
                   }}
                 >
                   {v.label}
@@ -123,19 +129,19 @@ export function ProductCard({ product }: { product: StoreProduct }) {
           </div>
         )}
 
-        {/* Crisp Price Row */}
+        {/* Crisp Tabular Price Row */}
         <div className="mt-auto flex items-baseline gap-2 pt-4">
-          <span className="text-sm font-semibold sm:text-base" style={{ color: "var(--text)" }}>
+          <span className="tabular-nums text-base font-semibold" style={{ color: "var(--text)" }}>
             ₹{activeVar?.price ?? 0}
           </span>
           {activeVar?.compareAtPrice && activeVar.compareAtPrice > activeVar.price && (
-            <span className="text-xs line-through" style={{ color: "var(--text-muted)" }}>
+            <span className="tabular-nums text-xs line-through" style={{ color: "var(--text-muted)" }}>
               ₹{activeVar.compareAtPrice}
             </span>
           )}
         </div>
 
-        {/* Flat Matte Add to Bag */}
+        {/* Primary Action */}
         <button
           type="button"
           disabled={isOut}
@@ -151,11 +157,11 @@ export function ProductCard({ product }: { product: StoreProduct }) {
               image: displayImg,
             });
           }}
-          className="btn-gold mt-3.5 w-full py-2.5 text-[10px] sm:text-[11px]"
+          className="btn-gold mt-3.5 w-full py-2.5 text-[11px]"
         >
           {isOut ? "Sold Out" : "Add to Bag"}
         </button>
       </div>
-    </div>
+    </article>
   );
 }

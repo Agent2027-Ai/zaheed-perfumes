@@ -92,11 +92,11 @@ export function ProductDetailClient({
       return;
     }
     if (clean.startsWith("400") || clean.startsWith("401")) {
-      setDeliveryMsg(`✓ Express Mumbai Delivery to ${clean}: Arrives in 1–2 business days (Prepaid Priority).`);
+      setDeliveryMsg(`Express Mumbai Delivery to ${clean}: Arrives in 1–2 business days (Prepaid Priority).`);
     } else if (clean.startsWith("41") || clean.startsWith("11") || clean.startsWith("56") || clean.startsWith("50")) {
-      setDeliveryMsg(`✓ Metro Air Dispatch to ${clean}: Arrives in 2–4 business days.`);
+      setDeliveryMsg(`Metro Air Dispatch to ${clean}: Arrives in 2–4 business days.`);
     } else {
-      setDeliveryMsg(`✓ Insured Pan-India Delivery to ${clean}: Arrives in 3–5 business days.`);
+      setDeliveryMsg(`Insured Pan-India Delivery to ${clean}: Arrives in 3–5 business days.`);
     }
   }
 
@@ -165,10 +165,7 @@ export function ProductDetailClient({
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
         {/* Image Gallery */}
         <div className="lg:col-span-6">
-          <div
-            className="overflow-hidden rounded-2xl border"
-            style={{ background: "var(--bg-elevated)", borderColor: "var(--border-strong)" }}
-          >
+          <div className="studio-frame overflow-hidden rounded-2xl border" style={{ borderColor: "var(--border)" }}>
             <img src={activeImg} alt={product.title} className="aspect-square w-full object-cover" />
           </div>
           {images.length > 1 && (
@@ -252,17 +249,19 @@ export function ProductDetailClient({
 
         {/* Right Details Column */}
         <div className="lg:col-span-6">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em]" style={{ color: "var(--gold)" }}>
-            {product.category} • {product.concentration}
-          </span>
-          <h1 className="mt-1 font-serif text-4xl sm:text-5xl gold-text">{product.title}</h1>
+          <div className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
+            {product.category} — {product.concentration}
+          </div>
+          <h1 className="mt-1.5 font-serif text-4xl font-light tracking-[-0.02em] sm:text-5xl" style={{ color: "var(--text)" }}>
+            {product.title}
+          </h1>
 
           <div className="mt-4 flex flex-wrap items-baseline gap-3">
-            <span className="text-3xl font-bold" style={{ color: "var(--gold)" }}>
+            <span className="tabular-nums text-3xl font-semibold" style={{ color: "var(--gold)" }}>
               ₹{activeVar?.price ?? 0}
             </span>
             {activeVar?.compareAtPrice && activeVar.compareAtPrice > activeVar.price && (
-              <span className="text-lg line-through" style={{ color: "var(--text-muted)" }}>
+              <span className="tabular-nums text-lg line-through" style={{ color: "var(--text-muted)" }}>
                 ₹{activeVar.compareAtPrice}
               </span>
             )}
@@ -272,10 +271,10 @@ export function ProductDetailClient({
               </span>
             ) : (
               <span
-                className="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold"
+                className="tabular-nums inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium"
                 style={{ borderColor: "var(--border-strong)", color: "var(--gold)" }}
               >
-                <Check className="h-3.5 w-3.5" /> In Stock ({activeVar.stock} available)
+                <Check className="h-3.5 w-3.5" aria-hidden="true" /> In Stock ({activeVar.stock} available)
               </span>
             )}
           </div>
@@ -450,10 +449,7 @@ export function ProductDetailClient({
       <section className="mt-14 border-t pt-12" style={{ borderColor: "var(--border)" }}>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: "var(--gold)" }}>
-              Verified Fragrance Feedback
-            </span>
-            <h2 className="mt-1 font-serif text-3xl gold-text">
+            <h2 className="tabular-nums font-serif text-3xl font-light" style={{ color: "var(--text)" }}>
               Customer Reviews ({initialReviews.length})
             </h2>
 

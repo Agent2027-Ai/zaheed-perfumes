@@ -3,7 +3,20 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sun, Moon, ShoppingBag, User, Home, Sparkles, Search, X, Gift, Instagram, Youtube, MessageCircle } from "lucide-react";
+import {
+  Sun,
+  Moon,
+  ShoppingBag,
+  User,
+  Home,
+  Sparkles,
+  Search,
+  X,
+  Gift,
+  Instagram,
+  Youtube,
+  MessageCircle,
+} from "lucide-react";
 import { useApp } from "./Providers";
 
 interface SearchHit {
@@ -24,6 +37,15 @@ export function StoreHeader() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchHit[]>([]);
   const [searching, setSearching] = useState(false);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -51,46 +73,69 @@ export function StoreHeader() {
   return (
     <>
       <div
-        className="border-b px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em]"
-        style={{ background: "var(--bg-elevated)", borderColor: "var(--border)", color: "var(--gold)" }}
+        className="border-b px-4 py-2 text-[11px] font-medium tracking-[0.06em]"
+        style={{ background: "var(--bg-elevated)", borderColor: "var(--border)", color: "var(--text-muted)" }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-          <span className="truncate">Complimentary Shipping Above ₹499 &nbsp;•&nbsp; Gift Hamper at ₹399</span>
-          <div className="hidden items-center gap-3 sm:flex">
-            <a href="https://www.instagram.com/zaheed_perfumes/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-75">
-              <Instagram className="h-3.5 w-3.5" />
+          <p className="truncate">
+            Complimentary shipping above <span className="tabular-nums font-semibold" style={{ color: "var(--gold)" }}>₹499</span>
+            <span className="mx-2 opacity-40">|</span>
+            Gift Hamper at <span className="tabular-nums font-semibold" style={{ color: "var(--gold)" }}>₹399</span>
+          </p>
+          <div className="hidden items-center gap-3.5 sm:flex" style={{ color: "var(--gold)" }}>
+            <a
+              href="https://www.instagram.com/zaheed_perfumes/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="transition-opacity hover:opacity-75"
+            >
+              <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <a href="https://www.youtube.com/@blogsft.zaheed6238/videos" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:opacity-75">
-              <Youtube className="h-3.5 w-3.5" />
+            <a
+              href="https://www.youtube.com/@blogsft.zaheed6238/videos"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              className="transition-opacity hover:opacity-75"
+            >
+              <Youtube className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <a href="https://wa.me/918693823006" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:opacity-75">
-              <MessageCircle className="h-3.5 w-3.5" />
+            <a
+              href="https://wa.me/918693823006"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="transition-opacity hover:opacity-75"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
       </div>
 
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur-xl"
+        className="sticky top-0 z-40 border-b backdrop-blur-md"
         style={{ background: "var(--nav-bg)", borderColor: "var(--border)" }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="Zaheed Perfumes home">
             <img
               src="/images/zaheed-logo-nav.png"
               alt="Zaheed Perfumes"
-              className="h-9 w-auto object-contain sm:h-12"
+              className="h-9 w-auto object-contain sm:h-11"
             />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="border-b-2 pb-1 text-xs font-medium uppercase tracking-[0.14em] transition-colors"
+                  aria-current={active ? "page" : undefined}
+                  className="border-b-2 py-1 text-xs font-medium tracking-[0.08em] transition-colors hover:opacity-90"
                   style={{
                     color: active ? "var(--gold)" : "var(--text-muted)",
                     borderColor: active ? "var(--gold)" : "transparent",
@@ -102,52 +147,59 @@ export function StoreHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            {/* Instant Live Search Button */}
+          <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border p-2 text-xs font-medium sm:px-3 sm:py-1.5"
-              style={{ background: "var(--bg-card)", borderColor: "var(--border)", color: "var(--gold)" }}
+              className="inline-flex h-10 items-center gap-2 rounded-full border px-3 text-xs font-medium transition-colors hover:border-[var(--gold)]"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)", color: "var(--text)" }}
               aria-label="Search fragrances"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
               <span className="hidden xl:inline">Search</span>
             </button>
 
             <button
+              type="button"
               onClick={toggleTheme}
-              className="inline-flex items-center gap-1.5 rounded-full border p-2 text-[11px] font-semibold uppercase tracking-wider transition-all sm:px-3 sm:py-1.5"
+              className="inline-flex h-10 items-center gap-2 rounded-full border px-3 text-xs font-medium transition-colors hover:border-[var(--gold)]"
               style={{
                 background: "var(--bg-card)",
-                borderColor: "var(--border-strong)",
-                color: "var(--gold)",
+                borderColor: "var(--border)",
+                color: "var(--text)",
               }}
-              aria-label="Toggle Light or Dark Mode"
+              aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
+              )}
               <span className="hidden sm:inline">{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
             </button>
 
             <Link
               href="/account"
-              className="hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium sm:inline-flex"
-              style={{ background: "var(--bg-card)", borderColor: "var(--border)", color: "var(--gold)" }}
+              className="hidden h-10 items-center gap-2 rounded-full border px-3 text-xs font-medium transition-colors hover:border-[var(--gold)] sm:inline-flex"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)", color: "var(--text)" }}
               aria-label="Customer Account"
             >
-              <User className="h-4 w-4" />
+              <User className="h-4 w-4" style={{ color: "var(--gold)" }} aria-hidden="true" />
               <span className="hidden xl:inline">Account</span>
             </Link>
 
             <button
+              type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
+              className="inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition-colors hover:border-[var(--gold)]"
               style={{ background: "var(--bg-card)", borderColor: "var(--border-strong)", color: "var(--gold)" }}
+              aria-label={`Open shopping bag, ${cartCount} items`}
             >
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Bag</span>
               <span
-                className="rounded-full px-1.5 py-0.5 text-[10px] font-bold"
-                style={{ background: "var(--gold-gradient)", color: "var(--btn-text)" }}
+                className="tabular-nums inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold"
+                style={{ background: "var(--btn-bg)", color: "var(--btn-text)" }}
               >
                 {cartCount}
               </span>
@@ -156,33 +208,44 @@ export function StoreHeader() {
         </div>
       </header>
 
-      {/* Instant Live Search Modal */}
+      {/* Instant Live Search Dialog */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search fragrances"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
           onClick={() => setSearchOpen(false)}
         >
           <div
             className="lux-card w-full max-w-xl overflow-hidden rounded-2xl"
-            style={{ borderColor: "var(--border-strong)" }}
+            style={{ borderColor: "var(--border-strong)", boxShadow: "var(--shadow)" }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b px-4 py-3.5" style={{ borderColor: "var(--border)" }}>
-              <Search className="h-5 w-5 shrink-0" style={{ color: "var(--gold)" }} />
+              <Search className="h-4 w-4 shrink-0" style={{ color: "var(--gold)" }} aria-hidden="true" />
               <input
                 autoFocus
+                type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search oudh, vanilla, peach, gift set..."
+                aria-label="Search fragrances by name or note"
                 className="w-full bg-transparent text-sm outline-none"
                 style={{ color: "var(--text)" }}
               />
-              <button onClick={() => setSearchOpen(false)} style={{ color: "var(--gold)" }}>
-                <X className="h-5 w-5" />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-subtle)]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-3">
+            <div className="max-h-[60vh] overflow-y-auto p-2.5">
               {searching ? (
                 <div className="py-8 text-center text-xs" style={{ color: "var(--text-muted)" }}>
                   Searching fragrances...
@@ -198,7 +261,7 @@ export function StoreHeader() {
                       key={hit.id}
                       href={`/product/${hit.slug}`}
                       onClick={() => setSearchOpen(false)}
-                      className="flex items-center gap-3.5 rounded-lg p-2.5 transition-colors hover:bg-[rgba(212,175,55,0.08)]"
+                      className="flex items-center gap-3.5 rounded-lg p-2.5 transition-colors hover:bg-[var(--bg-subtle)]"
                     >
                       <img
                         src={hit.images[0] || "/images/zaheed/brand-rbwei5.webp"}
@@ -207,14 +270,16 @@ export function StoreHeader() {
                         style={{ borderColor: "var(--border)" }}
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="font-serif text-lg font-semibold" style={{ color: "var(--gold)" }}>
+                        <div className="font-serif text-lg font-medium" style={{ color: "var(--text)" }}>
                           {hit.title}
                         </div>
-                        <div className="truncate text-[11px]" style={{ color: "var(--text-muted)" }}>
-                          {hit.category} • {hit.topNotes || "Arabian Luxury Blend"}
+                        <div className="truncate text-xs" style={{ color: "var(--text-muted)" }}>
+                          {hit.category} — {hit.topNotes || "Arabian Luxury Blend"}
                         </div>
                       </div>
-                      <div className="text-sm font-bold">₹{hit.minPrice}+</div>
+                      <div className="tabular-nums text-sm font-semibold" style={{ color: "var(--gold)" }}>
+                        ₹{hit.minPrice}+
+                      </div>
                     </Link>
                   ))}
                 </div>
@@ -226,47 +291,49 @@ export function StoreHeader() {
 
       {/* Sticky Mobile Bottom Navigation */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-around border-t py-2.5 backdrop-blur-xl md:hidden"
+        aria-label="Mobile navigation"
+        className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t backdrop-blur-md md:hidden"
         style={{ background: "var(--nav-bg)", borderColor: "var(--border)" }}
       >
         <Link
           href="/"
-          className="flex flex-col items-center gap-1 text-[10px] uppercase tracking-wider"
+          className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
           style={{ color: pathname === "/" ? "var(--gold)" : "var(--text-muted)" }}
         >
-          <Home className="h-4 w-4" />
+          <Home className="h-4 w-4" aria-hidden="true" />
           Shop
         </Link>
         <Link
           href="/discovery-pack"
-          className="flex flex-col items-center gap-1 text-[10px] uppercase tracking-wider"
+          className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
           style={{ color: pathname === "/discovery-pack" ? "var(--gold)" : "var(--text-muted)" }}
         >
-          <Gift className="h-4 w-4" />
+          <Gift className="h-4 w-4" aria-hidden="true" />
           Hamper
         </Link>
         <Link
           href="/scent-finder"
-          className="flex flex-col items-center gap-1 text-[10px] uppercase tracking-wider"
+          className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
           style={{ color: pathname === "/scent-finder" ? "var(--gold)" : "var(--text-muted)" }}
         >
-          <Sparkles className="h-4 w-4" />
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
           Quiz
         </Link>
         <button
+          type="button"
           onClick={() => setCartOpen(true)}
-          className="flex flex-col items-center gap-1 text-[10px] uppercase tracking-wider"
+          className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
           style={{ color: "var(--gold)" }}
         >
-          <ShoppingBag className="h-4 w-4" />
-          Bag ({cartCount})
+          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+          <span className="tabular-nums">Bag ({cartCount})</span>
         </button>
         <Link
           href="/account"
-          className="flex flex-col items-center gap-1 text-[10px] uppercase tracking-wider"
+          className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
           style={{ color: pathname === "/account" ? "var(--gold)" : "var(--text-muted)" }}
         >
-          <User className="h-4 w-4" />
+          <User className="h-4 w-4" aria-hidden="true" />
           Account
         </Link>
       </nav>

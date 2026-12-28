@@ -6,7 +6,7 @@ import { HeroSlider } from "@/components/HeroSlider";
 import { TabbedCatalog } from "@/components/TabbedCatalog";
 import { Reveal } from "@/components/Reveal";
 import { FragranceNotesPyramid } from "@/components/FragranceNotesPyramid";
-import { Award, ShieldCheck, Sparkles, Lock, Star, Gift } from "lucide-react";
+import { Award, ShieldCheck, Sparkles, Lock, Star } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -36,38 +36,38 @@ export default async function HomePage() {
 
   const heroSlides = [
     {
-      eyebrow: "Arabian Haute Parfumerie • Mumbai",
+      eyebrow: "African Oudh",
       headline: "Royally Dark. Richly Sweet.",
       sub: "Discover African Oudh — rare Agarwood layered with golden caramel and creamy vanilla. Crafted for 12-hour projection.",
       ctaLabel: "Shop African Oudh",
       ctaHref: `/product/${african?.slug || "african-oudh"}`,
       secondaryLabel: "Explore All Scents",
       secondaryHref: "/shop",
-      priceTag: `African Oudh • Starting ₹${african?.variants[0]?.price ?? 149}`,
+      priceTag: `African Oudh — Starting ₹${african?.variants[0]?.price ?? 149}`,
       image: african?.images[0] || "/images/zaheed/brand-rbwei5.webp",
       accentImg: velvet?.images[0] || "/images/zaheed/brand-tkb6k.webp",
     },
     {
-      eyebrow: "For Her • Statement Glamour",
+      eyebrow: "Baddie Boa",
       headline: "Bold Glamour, Bottled in Gold.",
       sub: "Meet Baddie Boa — sparkling clementine and almond blossom melting into sambac jasmine, rose, and warm amber vanilla.",
       ctaLabel: "Shop For Her",
       ctaHref: `/product/${baddie?.slug || "baddie-boa-for-her-zaheed-perfumes"}`,
       secondaryLabel: "View All Women's",
       secondaryHref: "/shop?category=For%20Her",
-      priceTag: `Baddie Boa 50ml • ₹${baddie?.variants[0]?.price ?? 599}`,
+      priceTag: `Baddie Boa 50ml — ₹${baddie?.variants[0]?.price ?? 599}`,
       image: baddie?.images[0] || "/images/zaheed/brand-npyvxw.webp",
       accentImg: baddie?.images[1] || "/images/zaheed/brand-npyvxw.webp",
     },
     {
-      eyebrow: "Curated Luxury Gifting",
+      eyebrow: "Luxury Gift Set",
       headline: "The Signature Gift Presentation.",
       sub: "Elevate every celebration with the Zaheed Perfumes Luxury Gift Set — ready to gift, crafted to leave an unforgettable trail.",
       ctaLabel: "Shop Gift Set",
       ctaHref: `/product/${gift?.slug || "gift-set"}`,
       secondaryLabel: "Explore Collection",
       secondaryHref: "/shop",
-      priceTag: `Luxury Gift Set • ₹${gift?.variants[0]?.price ?? 799}`,
+      priceTag: `Luxury Gift Set — ₹${gift?.variants[0]?.price ?? 799}`,
       image: gift?.images[0] || "/images/zaheed/gift-set-1-a5h1mj.webp",
       accentImg: gift?.images[1] || "/images/zaheed/gift-set-1-a5h1mj.webp",
     },
@@ -110,25 +110,22 @@ export default async function HomePage() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* ==================== 1. STORY-STYLE CIRCULAR CATEGORY BAR ==================== */}
+      {/* 1. Circular Category Quick-Jump Strip */}
       <div className="border-b py-4" style={{ background: "var(--bg-elevated)", borderColor: "var(--border)" }}>
-        <div className="mx-auto flex max-w-7xl items-center justify-start gap-5 overflow-x-auto px-4 sm:justify-center sm:gap-9 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-start gap-6 overflow-x-auto px-4 sm:justify-center sm:gap-10 sm:px-6">
           {storyCategories.map((cat) => (
             <Link key={cat.label} href={cat.href} className="group flex shrink-0 flex-col items-center gap-2">
               <div
-                className="h-14 w-14 overflow-hidden rounded-full border p-0.5 transition-transform duration-300 group-hover:scale-105 sm:h-16 sm:w-16"
-                style={{ borderColor: "var(--border-strong)", background: "#ffffff" }}
+                className="h-14 w-14 overflow-hidden rounded-full border p-0.5 transition-colors duration-300 group-hover:border-[var(--gold)] sm:h-16 sm:w-16"
+                style={{ borderColor: "var(--border-strong)", background: "#f5f2ec" }}
               >
                 <img
                   src={cat.img}
                   alt={cat.label}
-                  className="h-full w-full rounded-full object-cover"
+                  className="h-full w-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <span
-                className="text-[10px] font-medium uppercase tracking-[0.14em]"
-                style={{ color: "var(--text-muted)" }}
-              >
+              <span className="text-[11px] font-medium transition-colors group-hover:text-[var(--gold)]" style={{ color: "var(--text-muted)" }}>
                 {cat.label}
               </span>
             </Link>
@@ -136,62 +133,59 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ==================== 2. COLLECTION OPENS FIRST (IMMEDIATELY ABOVE THE FOLD) ==================== */}
+      {/* 2. Collection Opens First (Immediately Above the Fold) */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="mb-8 text-center">
-          <span className="text-[10px] font-medium uppercase tracking-[0.28em]" style={{ color: "var(--gold)" }}>
-            Arabian Haute Parfumerie • Mumbai
-          </span>
-          <h1 className="mt-2 font-serif text-3xl font-light sm:text-[43px] sm:leading-[1.12]" style={{ color: "var(--text)" }}>
+          <h1
+            className="font-serif text-3xl font-light tracking-[-0.02em] sm:text-[43px] sm:leading-[1.12]"
+            style={{ color: "var(--text)" }}
+          >
             Zaheed Signature Collection
           </h1>
+          <p className="mx-auto mt-2 max-w-lg text-sm" style={{ color: "var(--text-muted)" }}>
+            Arabian-inspired extrait fragrances crafted in Mumbai. Choose 10ml, 30ml, or 50ml to preview each bottle.
+          </p>
         </div>
 
         <TabbedCatalog products={products} />
 
         {/* Editorial Feature Strip: Gift Hamper + Fragrance Consultation */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           <Link
             href="/discovery-pack"
-            className="lux-card lux-card-interactive flex items-center justify-between gap-4 p-7"
+            className="lux-card lux-card-interactive flex items-center justify-between gap-5 rounded-2xl p-7"
           >
             <div>
-              <span className="text-[10px] font-medium uppercase tracking-[0.22em]" style={{ color: "var(--gold)" }}>
-                Discovery Selection
-              </span>
-              <h3 className="mt-1.5 font-serif text-2xl font-normal sm:text-3xl" style={{ color: "var(--text)" }}>
+              <h2 className="font-serif text-2xl font-medium sm:text-3xl" style={{ color: "var(--text)" }}>
                 Build Your Gift Hamper
-              </h3>
-              <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
-                Select any three 10ml sprays for ₹399.
+              </h2>
+              <p className="mt-1.5 text-sm" style={{ color: "var(--text-muted)" }}>
+                Select any three 10ml pocket sprays for <span className="tabular-nums font-semibold" style={{ color: "var(--gold)" }}>₹399</span>.
               </p>
             </div>
-            <span className="btn-gold shrink-0 px-5 py-3 text-[10px]">Explore</span>
+            <span className="btn-gold shrink-0 px-5 py-3 text-xs">Explore</span>
           </Link>
 
           <Link
             href="/scent-finder"
-            className="lux-card lux-card-interactive flex items-center justify-between gap-4 p-7"
+            className="lux-card lux-card-interactive flex items-center justify-between gap-5 rounded-2xl p-7"
           >
             <div>
-              <span className="text-[10px] font-medium uppercase tracking-[0.22em]" style={{ color: "var(--gold)" }}>
-                Fragrance Consultation
-              </span>
-              <h3 className="mt-1.5 font-serif text-2xl font-normal sm:text-3xl" style={{ color: "var(--text)" }}>
+              <h2 className="font-serif text-2xl font-medium sm:text-3xl" style={{ color: "var(--text)" }}>
                 Find Your Signature Scent
-              </h3>
-              <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
-                Three brief questions for a tailored match.
+              </h2>
+              <p className="mt-1.5 text-sm" style={{ color: "var(--text-muted)" }}>
+                Answer three brief questions for a tailored fragrance match.
               </p>
             </div>
-            <span className="btn-outline-gold shrink-0 px-5 py-3 text-[10px]">Begin</span>
+            <span className="btn-outline-gold shrink-0 px-5 py-3 text-xs">Begin</span>
           </Link>
         </div>
       </section>
 
-      {/* ==================== 3. 4-ICON TRUST & USP STRIP (100% PREPAID RAZORPAY — NO COD) ==================== */}
-      <section className="border-y py-6" style={{ background: "var(--bg-elevated)", borderColor: "var(--border)" }}>
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:px-6 lg:grid-cols-4">
+      {/* 3. 4-Icon Trust & USP Strip (100% Prepaid Razorpay — No COD) */}
+      <section className="border-y py-8" style={{ background: "var(--bg-elevated)", borderColor: "var(--border)" }}>
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4">
           {[
             { icon: Award, title: "12 Hr+ Longevity", sub: "High-oil Extrait blends" },
             { icon: Sparkles, title: "Skin-Safe & Vegan", sub: "Derma-tested Arabian oils" },
@@ -200,18 +194,18 @@ export default async function HomePage() {
           ].map((usp) => {
             const Icon = usp.icon;
             return (
-              <div key={usp.title} className="flex items-center gap-3">
+              <div key={usp.title} className="flex items-center gap-3.5">
                 <div
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border"
                   style={{ borderColor: "var(--border-strong)", color: "var(--gold)", background: "var(--bg-card)" }}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold sm:text-sm" style={{ color: "var(--gold)" }}>
+                  <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>
                     {usp.title}
                   </div>
-                  <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                  <div className="text-xs" style={{ color: "var(--text-muted)" }}>
                     {usp.sub}
                   </div>
                 </div>
@@ -221,51 +215,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ==================== 4. CINEMATIC FEATURED HERO SLIDER ==================== */}
+      {/* 4. Editorial Featured Showcase Slider */}
       <HeroSlider slides={heroSlides} />
 
-      {/* ==================== 5. LUXURY GIFT SET PROMO SPOTLIGHT ==================== */}
+      {/* 5. Luxury Gift Set Spotlight */}
       {gift && (
-        <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
           <Reveal>
-            <div
-              className="lux-card grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-12"
-              style={{ borderColor: "var(--border-strong)" }}
-            >
+            <div className="lux-card grid grid-cols-1 items-center gap-8 overflow-hidden rounded-2xl p-6 sm:p-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <div
-                  className="mb-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em]"
-                  style={{ borderColor: "var(--border-strong)", color: "var(--gold)" }}
-                >
-                  <Gift className="h-3.5 w-3.5" /> Exclusive Presentation Box
-                </div>
-                <h2 className="font-serif text-4xl sm:text-5xl gold-text">
+                <h2 className="font-serif text-3xl font-light tracking-[-0.02em] sm:text-5xl" style={{ color: "var(--text)" }}>
                   The Zaheed Luxury Gift Set
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                  Perfect for Eid, weddings, anniversaries, and unforgettable gifting. Experience our signature Arabian
-                  fragrances presented in a royal collector’s box. Use code{" "}
+                <p className="mt-4 max-w-[54ch] text-sm leading-relaxed sm:text-base" style={{ color: "var(--text-muted)" }}>
+                  Designed for Eid, weddings, anniversaries, and memorable gifting. Experience our signature Arabian
+                  fragrances presented in a collector’s box. Apply code{" "}
                   <strong style={{ color: "var(--gold)" }}>ZAHEED10</strong> at checkout for 10% off.
                 </p>
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <Link href={`/product/${gift.slug}`} className="btn-gold rounded-lg px-7 py-3.5 text-xs">
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Link href={`/product/${gift.slug}`} className="btn-gold px-7 py-3.5 text-xs">
                     Shop Gift Set — ₹{gift.variants[0]?.price ?? 799}
                   </Link>
-                  <Link href="/shop" className="btn-outline-gold rounded-lg px-6 py-3.5 text-xs">
+                  <Link href="/shop" className="btn-outline-gold px-6 py-3.5 text-xs">
                     Browse All Scents
                   </Link>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3 lg:col-span-6">
+              <div className="grid grid-cols-2 gap-4 lg:col-span-6">
                 {(gift.images.length >= 2 ? gift.images.slice(0, 2) : [gift.images[0], african?.images[0]]).map(
                   (src, idx) => (
-                    <img
-                      key={idx}
-                      src={src || "/images/zaheed/gift-set-1-a5h1mj.webp"}
-                      alt="Zaheed Luxury Gift Set"
-                      className="aspect-square w-full rounded-2xl border object-cover"
-                      style={{ borderColor: "var(--border-strong)" }}
-                    />
+                    <div key={idx} className="studio-frame overflow-hidden rounded-xl">
+                      <img
+                        src={src || "/images/zaheed/gift-set-1-a5h1mj.webp"}
+                        alt="Zaheed Luxury Gift Set"
+                        loading="lazy"
+                        className="aspect-square w-full object-cover"
+                      />
+                    </div>
                   )
                 )}
               </div>
@@ -274,30 +260,24 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ==================== 6. BRAND STORY & LIVE FRAGRANCE NOTES PYRAMID ==================== */}
+      {/* 6. Brand Story & Fragrance Notes Pyramid */}
       {africanFull && (
-        <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
           <Reveal>
-            <div
-              className="lux-card grid grid-cols-1 items-center gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-12"
-              style={{ borderColor: "var(--border-strong)" }}
-            >
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.26em]" style={{ color: "var(--gold)" }}>
-                  The Art of Arabian Perfumery
-                </span>
-                <h2 className="mt-2 font-serif text-4xl gold-text">
+                <h2 className="font-serif text-3xl font-light tracking-[-0.02em] sm:text-4xl" style={{ color: "var(--text)" }}>
                   Crafted Notes That Evolve All Day
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                <p className="mt-4 max-w-[50ch] text-sm leading-relaxed sm:text-base" style={{ color: "var(--text-muted)" }}>
                   Every Zaheed Perfumes bottle is built in three olfactive layers — a commanding opening, an opulent
-                  heart, and a deep resinous dry-down designed to thrive in Indian climates.
+                  heart, and a deep resinous dry-down formulated to thrive in Indian climates.
                 </p>
                 <Link
                   href={`/product/${africanFull.slug}`}
-                  className="btn-outline-gold mt-6 inline-block rounded-lg px-6 py-3 text-xs"
+                  className="btn-outline-gold mt-7 px-6 py-3 text-xs"
                 >
-                  Explore {africanFull.title} →
+                  Explore {africanFull.title}
                 </Link>
               </div>
               <div className="lg:col-span-7">
@@ -314,65 +294,69 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ==================== 7. VERIFIED CUSTOMER REVIEWS ==================== */}
-      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
+      {/* 7. Verified Customer Reviews */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <Reveal>
-          <div className="mb-8 text-center">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: "var(--gold)" }}>
-              Loved Across India • ★ 4.9 Average
-            </span>
-            <h2 className="mt-1 font-serif text-4xl sm:text-5xl gold-text">Verified Fragrance Reviews</h2>
+          <div className="mb-8 flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
+            <h2 className="font-serif text-3xl font-light tracking-[-0.02em] sm:text-4xl" style={{ color: "var(--text)" }}>
+              Verified Fragrance Reviews
+            </h2>
+            <div className="flex items-center gap-2 text-sm" style={{ color: "var(--text-muted)" }}>
+              <div className="flex gap-0.5" style={{ color: "var(--gold)" }} aria-label="4.9 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                ))}
+              </div>
+              <span className="tabular-nums font-semibold" style={{ color: "var(--text)" }}>4.9</span>
+              <span>across India</span>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {reviews.map((r) => (
-              <div key={r.name} className="lux-card flex flex-col justify-between rounded-2xl p-5">
+              <blockquote key={r.name} className="lux-card flex flex-col justify-between rounded-xl p-5">
                 <div>
-                  <div className="mb-3 flex gap-1" style={{ color: "var(--gold)" }}>
+                  <div className="mb-3 flex gap-0.5" style={{ color: "var(--gold)" }} aria-label="5 out of 5 stars">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                      <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                     ))}
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
                     “{r.text}”
                   </p>
                 </div>
-                <div className="mt-4 border-t pt-3" style={{ borderColor: "var(--border)" }}>
-                  <div className="text-sm font-semibold" style={{ color: "var(--gold)" }}>
-                    {r.name} • {r.city}
+                <footer className="mt-5 border-t pt-3.5" style={{ borderColor: "var(--border)" }}>
+                  <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+                    {r.name}
                   </div>
-                  <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-                    Verified Buyer — {r.scent}
+                  <div className="text-xs" style={{ color: "var(--text-muted)" }}>
+                    {r.city} — {r.scent}
                   </div>
-                </div>
-              </div>
+                </footer>
+              </blockquote>
             ))}
           </div>
         </Reveal>
       </section>
 
-      {/* ==================== 8. VIP PROMO & MUMBAI BOUTIQUE BANNER ==================== */}
+      {/* 8. VIP Promo & Mumbai Boutique Banner */}
       <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
         <Reveal>
-          <div
-            className="lux-card grid grid-cols-1 items-center gap-6 rounded-2xl p-8 md:grid-cols-12"
-            style={{ borderColor: "var(--border-strong)" }}
-          >
+          <div className="lux-card grid grid-cols-1 items-center gap-6 rounded-2xl p-8 md:grid-cols-12">
             <div className="md:col-span-8">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.26em]" style={{ color: "var(--gold)" }}>
-                Jogeshwari East Flagship • Online Exclusive Offer
-              </span>
-              <h3 className="mt-1 font-serif text-3xl gold-text">
-                Get 10% Off Your Prepaid Order — Code ZAHEED10
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm" style={{ color: "var(--text-muted)" }}>
-                Visit us Near Sunni Jama Masjid, Bandra Plot, Jogeshwari East, Mumbai 400060 • Contact Us:{" "}
-                <strong style={{ color: "var(--gold)" }}>+91 86938 23006</strong>
+              <h2 className="font-serif text-2xl font-light sm:text-3xl" style={{ color: "var(--text)" }}>
+                Get 10% Off Your Prepaid Order with Code <span className="font-medium" style={{ color: "var(--gold)" }}>ZAHEED10</span>
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                Visit our Mumbai flagship near Sunni Jama Masjid, Bandra Plot, Jogeshwari East, Mumbai 400060. Contact Us:{" "}
+                <a href="tel:+918693823006" className="font-semibold underline" style={{ color: "var(--gold)" }}>
+                  +91 86938 23006
+                </a>
               </p>
             </div>
             <div className="flex md:col-span-4 md:justify-end">
-              <Link href="/shop" className="btn-gold rounded-lg px-7 py-3.5 text-xs">
-                Shop Collection Now
+              <Link href="/shop" className="btn-gold px-7 py-3.5 text-xs">
+                Shop Collection
               </Link>
             </div>
           </div>

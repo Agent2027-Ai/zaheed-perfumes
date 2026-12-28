@@ -5,182 +5,231 @@
 /* Default: Refined Obsidian Noir & Brushed Champagne Gold */
 :root,
 [data-theme="dark"] {
-  --bg: #08080a;
-  --bg-elevated: #111115;
-  --bg-card: #131318;
-  --border: rgba(212, 175, 55, 0.22);
-  --border-strong: rgba(212, 175, 55, 0.52);
+  --bg: #0a0908;
+  --bg-elevated: #12110f;
+  --bg-card: #161412;
+  --bg-subtle: #1d1a16;
+  --border: rgba(212, 175, 55, 0.16);
+  --border-strong: rgba(212, 175, 55, 0.42);
   --gold: #d4af37;
-  --gold-bright: #ecd07b;
-  --gold-gradient: linear-gradient(135deg, #f3da8a 0%, #d4af37 50%, #aa8320 100%);
-  --text: #f4efe4;
-  --text-muted: #a69d8d;
-  --nav-bg: rgba(8, 8, 10, 0.9);
-  --btn-bg: linear-gradient(135deg, #f3da8a 0%, #d4af37 50%, #aa8320 100%);
-  --btn-hover: linear-gradient(135deg, #f7e4a4 0%, #dec052 50%, #ba9228 100%);
-  --btn-text: #08080a;
-  --shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
-  --aura: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.03) 45%, transparent 72%);
+  --gold-bright: #e6c767;
+  --gold-tint: rgba(212, 175, 55, 0.1);
+  --gold-gradient: linear-gradient(135deg, #e5c667 0%, #c9a233 100%);
+  --text: #f5f0e6;
+  --text-muted: #aba190;
+  --nav-bg: rgba(10, 9, 8, 0.88);
+  --btn-bg: #d4af37;
+  --btn-hover: #e3c154;
+  --btn-text: #0a0908;
+  --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 /* Light Mode: Warm Alabaster & Antique Gold */
 [data-theme="bright"] {
-  --bg: #faf7f0;
+  --bg: #f9f6f0;
   --bg-elevated: #ffffff;
   --bg-card: #fffdf9;
-  --border: rgba(166, 124, 24, 0.24);
-  --border-strong: rgba(166, 124, 24, 0.58);
-  --gold: #9e7619;
-  --gold-bright: #bf9124;
-  --gold-gradient: linear-gradient(135deg, #c89b2b 0%, #9e7619 55%, #78550b 100%);
-  --text: #1c1811;
-  --text-muted: #665c4b;
-  --nav-bg: rgba(250, 247, 240, 0.93);
-  --btn-bg: linear-gradient(135deg, #c89b2b 0%, #9e7619 55%, #78550b 100%);
-  --btn-hover: linear-gradient(135deg, #d4a635 0%, #b0841e 55%, #87610f 100%);
-  --btn-text: #fffdf8;
-  --shadow: 0 14px 36px rgba(96, 72, 20, 0.09);
-  --aura: radial-gradient(circle, rgba(198, 149, 36, 0.12) 0%, transparent 65%);
+  --bg-subtle: #f2ece0;
+  --border: rgba(138, 102, 22, 0.16);
+  --border-strong: rgba(138, 102, 22, 0.42);
+  --gold: #8c6512;
+  --gold-bright: #a87b1a;
+  --gold-tint: rgba(140, 101, 18, 0.08);
+  --gold-gradient: linear-gradient(135deg, #a87b1a 0%, #8c6512 100%);
+  --text: #1b1712;
+  --text-muted: #5c5345;
+  --nav-bg: rgba(249, 246, 240, 0.92);
+  --btn-bg: #1b1712;
+  --btn-hover: #312a20;
+  --btn-text: #f9f6f0;
+  --shadow: 0 10px 28px -12px rgba(48, 36, 12, 0.12);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+[data-theme="bright"] {
+  color-scheme: light;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--btn-text);
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.38);
+  background: var(--border-strong);
   border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
 }
 
 body {
   background-color: var(--bg);
   color: var(--text);
-  transition: background-color 0.28s ease, color 0.28s ease;
+  caret-color: var(--gold);
+  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+a,
+button {
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+
+button:disabled,
+a[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial solid champagne-gold accent (no cheap metallic gradient text) */
 .gold-text {
-  background: var(--gold-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--gold);
 }
 
 .gold-shimmer {
-  background: linear-gradient(110deg, #b88d22 15%, #f8e5a5 40%, #d4af37 60%, #f5dc8b 80%, #b88d22 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmerFlow 7s linear infinite;
+  color: var(--text);
 }
 
-@keyframes shimmerFlow {
-  0% { background-position: 0% center; }
-  100% { background-position: 220% center; }
-}
-
-@keyframes auraFloat {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
-  50% { transform: translate3d(14px, -10px, 0) scale(1.05); opacity: 0.95; }
-}
-
-.hero-aura {
-  background: var(--aura);
-  animation: auraFloat 10s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* Primary Gold Button with Silky Sweep Sheen */
+/* Primary Action Button — crisp tactile matte luxury */
 .btn-gold {
-  position: relative;
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   background: var(--btn-bg);
   color: var(--btn-text);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-radius: 6px;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
 }
-.btn-gold::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 65%;
-  height: 100%;
-  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transition: left 0.6s ease;
+.btn-gold:hover:not(:disabled) {
+  background: var(--btn-hover);
+  transform: translateY(-1px);
 }
-.btn-gold:hover::after {
-  left: 140%;
-}
-.btn-gold:hover {
-  transform: translateY(-1.5px);
-  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.32);
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
 }
 .btn-gold:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
   transform: none;
 }
 
+/* Secondary Hairline Button */
 .btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   background: transparent;
   color: var(--gold);
   border: 1px solid var(--border-strong);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-radius: 6px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
-.btn-outline-gold:hover {
-  background: rgba(212, 175, 55, 0.12);
+.btn-outline-gold:hover:not(:disabled) {
+  background: var(--gold-tint);
   border-color: var(--gold);
-  transform: translateY(-1px);
 }
 
+/* Single-elevation Surface Card (crisp border, no competing halo shadow) */
 .lux-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+  border-radius: var(--radius-md);
+  transition: border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease;
 }
 
 .lux-card-interactive:hover {
-  border-color: var(--gold);
-  transform: translateY(-3px);
-  box-shadow: 0 20px 50px rgba(212, 175, 55, 0.12), var(--shadow);
+  border-color: var(--border-strong);
 }
 
+/* Form Input */
 .lux-input {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.lux-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
 }
 .lux-input:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.16);
+  box-shadow: 0 0 0 3px var(--gold-tint);
+}
+
+/* Studio image framing that harmonizes bottle photos in both dark & light themes */
+.studio-frame {
+  background: #f5f2ec;
+  position: relative;
+}
+[data-theme="dark"] .studio-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gold-shimmer,
-  .hero-aura {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -548,62 +548,59 @@ export default function AdminPortalPage() {
 
   if (!adminUser) {
     return (
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
-        <div className="hero-aura absolute h-[460px] w-[460px] rounded-full blur-3xl" />
-
+      <div className="flex min-h-screen items-center justify-center px-4 py-12">
         <div
-          className="lux-card relative z-10 w-full max-w-md rounded-2xl p-8 sm:p-10"
+          className="lux-card w-full max-w-md rounded-2xl p-8 sm:p-10"
           style={{ borderColor: "var(--border-strong)" }}
         >
-          <div className="mb-6 flex flex-col items-center text-center">
-            <img src="/images/zaheed-logo-transparent.png" alt="Zaheed Perfumes" className="mb-4 h-20 w-auto" />
-            <div
-              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em]"
-              style={{ borderColor: "var(--border-strong)", color: "var(--gold)" }}
-            >
-              <Lock className="h-3 w-3" /> Restricted Backoffice
-            </div>
-            <h1 className="mt-3 font-serif text-3xl gold-text">Admin Portal Login</h1>
-            <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
+          <div className="mb-7 flex flex-col items-center text-center">
+            <img src="/images/zaheed-logo-transparent.png" alt="Zaheed Perfumes" className="mb-4 h-16 w-auto" />
+            <h1 className="font-serif text-3xl font-medium" style={{ color: "var(--text)" }}>
+              Admin Portal Login
+            </h1>
+            <p className="mt-1.5 text-sm" style={{ color: "var(--text-muted)" }}>
               Sign in to manage fragrances, stock, reports, and promo codes.
             </p>
           </div>
 
           {loginError && (
-            <div className="mb-4 rounded-lg border border-red-500/40 bg-red-950/40 px-4 py-2.5 text-xs text-red-200">
+            <div role="alert" className="mb-4 rounded-lg border border-red-500/40 bg-red-950/40 px-4 py-2.5 text-xs text-red-200">
               {loginError}
             </div>
           )}
 
           <form onSubmit={handleAdminLogin} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--gold)" }}>
+              <label htmlFor="admin-email" className="mb-1.5 block text-xs font-medium" style={{ color: "var(--text-muted)" }}>
                 Admin Email
               </label>
               <input
+                id="admin-email"
                 type="email"
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                className="lux-input w-full rounded-lg px-3.5 py-2.5 text-sm"
+                className="lux-input w-full px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--gold)" }}>
+              <label htmlFor="admin-password" className="mb-1.5 block text-xs font-medium" style={{ color: "var(--text-muted)" }}>
                 Password
               </label>
               <input
+                id="admin-password"
                 type="password"
                 required
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="Enter admin password"
-                className="lux-input w-full rounded-lg px-3.5 py-2.5 text-sm"
+                className="lux-input w-full px-3.5 py-2.5 text-sm"
               />
             </div>
 
-            <button type="submit" disabled={loggingIn} className="btn-gold w-full rounded-lg py-3.5 text-xs">
+            <button type="submit" disabled={loggingIn} className="btn-gold w-full py-3.5 text-xs">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               {loggingIn ? "Signing In..." : "Sign In to Admin Portal"}
             </button>
           </form>
@@ -613,10 +610,10 @@ export default function AdminPortalPage() {
             style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
           >
             <Link href="/" className="hover:underline" style={{ color: "var(--gold)" }}>
-              ← Back to Storefront
+              Back to Storefront
             </Link>
-            <button onClick={toggleTheme} className="inline-flex items-center gap-1" style={{ color: "var(--gold)" }}>
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            <button type="button" onClick={toggleTheme} className="inline-flex items-center gap-1.5" style={{ color: "var(--gold)" }}>
+              {theme === "dark" ? <Sun className="h-3.5 w-3.5" aria-hidden="true" /> : <Moon className="h-3.5 w-3.5" aria-hidden="true" />}
               {theme === "dark" ? "Light Mode" : "Dark Mode"}
             </button>
           </div>
