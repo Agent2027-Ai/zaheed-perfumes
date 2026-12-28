@@ -109,7 +109,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
               key={current.image}
               src={current.image}
               alt={current.headline}
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="animate-image-swap h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/90 via-black/45 to-transparent p-6">
               <div>

@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
           alt={`${product.title} ${activeVar?.label || ""}`}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="animate-image-swap h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
 
         {totalStock <= 0 ? (

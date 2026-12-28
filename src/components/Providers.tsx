@@ -2,7 +2,8 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import { X, ShoppingBag, Trash2, Sparkles, Plus } from "lucide-react";
+import { X, Trash2, Sparkles, Plus } from "lucide-react";
+import { BoutiqueBagIcon } from "./LuxuryIcons";
 import { calculateBundleRewards } from "@/lib/format";
 
 export interface CartItem {
@@ -212,11 +213,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
           aria-modal="true"
           aria-label="Shopping bag"
           onClick={() => setCartOpen(false)}
-          className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
+          className="animate-backdrop fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-full max-w-md flex-col border-l"
+            className="animate-drawer flex h-full w-full max-w-md flex-col border-l"
             style={{ background: "var(--bg-card)", borderColor: "var(--border-strong)", boxShadow: "var(--shadow)" }}
           >
             <div
@@ -224,7 +225,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
               style={{ borderColor: "var(--border)" }}
             >
               <div className="flex items-center gap-2.5">
-                <ShoppingBag className="h-5 w-5" style={{ color: "var(--gold)" }} aria-hidden="true" />
+                <BoutiqueBagIcon className="h-5 w-5" style={{ color: "var(--gold)" }} aria-hidden="true" />
                 <h2 className="tabular-nums font-serif text-2xl font-medium" style={{ color: "var(--text)" }}>
                   Your Bag ({cartCount})
                 </h2>
@@ -418,8 +419,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
       {/* Toast */}
       {toast && (
         <div
-          className="fixed bottom-32 right-5 z-50 rounded-lg border px-5 py-3 text-xs font-semibold shadow-2xl md:bottom-20"
-          style={{ background: "var(--bg-card)", borderColor: "var(--gold)", color: "var(--gold)" }}
+          role="status"
+          aria-live="polite"
+          className="animate-toast fixed bottom-32 right-5 z-50 rounded-lg border px-5 py-3 text-xs font-medium md:bottom-20"
+          style={{ background: "var(--bg-card)", borderColor: "var(--gold)", color: "var(--gold)", boxShadow: "var(--shadow)" }}
         >
           {toast}
         </div>

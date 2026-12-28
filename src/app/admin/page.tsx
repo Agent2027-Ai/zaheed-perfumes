@@ -24,6 +24,7 @@ import {
   Download,
   Printer,
 } from "lucide-react";
+import { FlaconIcon, BoutiqueBagIcon } from "@/components/LuxuryIcons";
 import { useApp } from "@/components/Providers";
 
 interface Variant {
@@ -638,30 +639,44 @@ export default function AdminPortalPage() {
           </div>
         </div>
 
-        <nav className="mt-5 flex flex-wrap gap-2 lg:flex-col">
+        <nav aria-label="Admin sections" className="mt-5 flex flex-wrap gap-1.5 lg:flex-col">
           {[
-            { id: "reports", label: "Sales Reports", icon: BarChart3 },
-            { id: "orders", label: `Orders (${orders.length})`, icon: ShoppingCart },
-            { id: "products", label: `Fragrances (${products.length})`, icon: Package },
-            { id: "promos", label: `Promo Codes (${promos.length})`, icon: Tag },
-            { id: "customers", label: `Customers (${customers.length})`, icon: Users },
-            { id: "reviews", label: `Reviews (${reviews.length})`, icon: MessageSquare },
+            { id: "reports", label: "Sales Reports", count: null, icon: BarChart3 },
+            { id: "orders", label: "Orders", count: orders.length, icon: BoutiqueBagIcon },
+            { id: "products", label: "Fragrances", count: products.length, icon: FlaconIcon },
+            { id: "promos", label: "Promo Codes", count: promos.length, icon: Tag },
+            { id: "customers", label: "Customers", count: customers.length, icon: Users },
+            { id: "reviews", label: "Reviews", count: reviews.length, icon: MessageSquare },
           ].map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => setTab(item.id as typeof tab)}
-                className="flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-left text-xs font-semibold transition-all"
+                className="flex items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left text-xs font-medium transition-all"
                 style={{
                   borderColor: active ? "var(--border-strong)" : "transparent",
-                  background: active ? "rgba(212,175,55,0.14)" : "transparent",
+                  background: active ? "var(--gold-tint)" : "transparent",
                   color: active ? "var(--gold)" : "var(--text-muted)",
                 }}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                <span className="flex items-center gap-3">
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </span>
+                {item.count !== null && (
+                  <span
+                    className="font-mono tabular-nums rounded-full px-2 py-0.5 text-[10px]"
+                    style={{
+                      background: active ? "var(--bg-card)" : "var(--bg-subtle)",
+                      color: active ? "var(--gold)" : "var(--text-muted)",
+                    }}
+                  >
+                    {item.count}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -694,10 +709,7 @@ export default function AdminPortalPage() {
           style={{ borderColor: "var(--border)" }}
         >
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.22em]" style={{ color: "var(--gold)" }}>
-              Live Database Connected • Instant Frontend Sync
-            </div>
-            <h1 className="mt-1 font-serif text-3xl sm:text-4xl gold-text">
+            <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl" style={{ color: "var(--text)" }}>
               {tab === "reports" && "Sales & Revenue Reports"}
               {tab === "orders" && "Orders & Fulfillment"}
               {tab === "products" && "Fragrances, Images & Stock"}
@@ -705,6 +717,9 @@ export default function AdminPortalPage() {
               {tab === "customers" && "Customer Directory"}
               {tab === "reviews" && "Customer Reviews Moderation"}
             </h1>
+            <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
+              Changes sync immediately to the live customer storefront.
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -808,10 +823,10 @@ export default function AdminPortalPage() {
                   )}
                   {report && (
                     <span
-                      className="rounded-full border px-3 py-1 text-[11px] font-semibold"
+                      className="font-mono tabular-nums rounded-full border px-3 py-1 text-[11px] font-medium"
                       style={{ borderColor: "var(--border)", color: "var(--gold)" }}
                     >
-                      {report.start} → {report.end}
+                      {report.start} — {report.end}
                     </span>
                   )}
                 </div>

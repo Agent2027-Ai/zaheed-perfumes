@@ -1,4 +1,4 @@
-import { Sparkles, Flame, Droplets } from "lucide-react";
+import { BrillianceStarIcon, HeartAccordIcon, OudhDropIcon } from "./LuxuryIcons";
 
 export function FragranceNotesPyramid({
   topNotes,
@@ -16,21 +16,21 @@ export function FragranceNotesPyramid({
   const layers = [
     {
       label: "Top Notes",
-      icon: Sparkles,
+      icon: BrillianceStarIcon,
       text: topNotes || "Bright aromatic opening crafted for an unforgettable first impression.",
       width: "w-1/3",
       opacity: "opacity-100",
     },
     {
       label: "Heart Notes",
-      icon: Flame,
+      icon: HeartAccordIcon,
       text: heartNotes || "Opulent floral and spiced core that defines the fragrance character.",
       width: "w-2/3",
       opacity: "opacity-75",
     },
     {
       label: "Base Notes",
-      icon: Droplets,
+      icon: OudhDropIcon,
       text: baseNotes || "Warm resinous amber, creamy vanilla, and musk that linger for hours.",
       width: "w-full",
       opacity: "opacity-50",

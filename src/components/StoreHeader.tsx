@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   Sun,
   Moon,
-  ShoppingBag,
   User,
   Home,
   Sparkles,
@@ -17,6 +16,7 @@ import {
   Youtube,
   MessageCircle,
 } from "lucide-react";
+import { BoutiqueBagIcon } from "./LuxuryIcons";
 import { useApp } from "./Providers";
 
 interface SearchHit {
@@ -195,7 +195,7 @@ export function StoreHeader() {
               style={{ background: "var(--bg-card)", borderColor: "var(--border-strong)", color: "var(--gold)" }}
               aria-label={`Open shopping bag, ${cartCount} items`}
             >
-              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+              <BoutiqueBagIcon className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Bag</span>
               <span
                 className="tabular-nums inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold"
@@ -214,11 +214,11 @@ export function StoreHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Search fragrances"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
+          className="animate-backdrop fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-16 backdrop-blur-sm sm:pt-24"
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="lux-card w-full max-w-xl overflow-hidden rounded-2xl"
+            className="animate-modal lux-card w-full max-w-xl overflow-hidden rounded-2xl"
             style={{ borderColor: "var(--border-strong)", boxShadow: "var(--shadow)" }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -325,7 +325,7 @@ export function StoreHeader() {
           className="flex min-h-[54px] flex-col items-center justify-center gap-1 text-[11px] font-medium"
           style={{ color: "var(--gold)" }}
         >
-          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+          <BoutiqueBagIcon className="h-4 w-4" aria-hidden="true" />
           <span className="tabular-nums">Bag ({cartCount})</span>
         </button>
         <Link

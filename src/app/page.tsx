@@ -6,7 +6,13 @@ import { HeroSlider } from "@/components/HeroSlider";
 import { TabbedCatalog } from "@/components/TabbedCatalog";
 import { Reveal } from "@/components/Reveal";
 import { FragranceNotesPyramid } from "@/components/FragranceNotesPyramid";
-import { Award, ShieldCheck, Sparkles, Lock, Star } from "lucide-react";
+import { Star } from "lucide-react";
+import {
+  FlaconIcon,
+  OudhDropIcon,
+  VaultShieldIcon,
+  AtelierSealIcon,
+} from "@/components/LuxuryIcons";
 
 export const dynamic = "force-dynamic";
 
@@ -187,10 +193,10 @@ export default async function HomePage() {
       <section className="border-y py-8" style={{ background: "var(--bg-elevated)", borderColor: "var(--border)" }}>
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4">
           {[
-            { icon: Award, title: "12 Hr+ Longevity", sub: "High-oil Extrait blends" },
-            { icon: Sparkles, title: "Skin-Safe & Vegan", sub: "Derma-tested Arabian oils" },
-            { icon: Lock, title: "100% Secure Prepaid", sub: "Instant Razorpay UPI & Cards" },
-            { icon: ShieldCheck, title: "Mumbai Craftsmanship", sub: "Direct from Jogeshwari East" },
+            { icon: FlaconIcon, title: "12 Hr+ Longevity", sub: "High-oil Extrait blends" },
+            { icon: OudhDropIcon, title: "Skin-Safe & Vegan", sub: "Derma-tested Arabian oils" },
+            { icon: VaultShieldIcon, title: "100% Secure Prepaid", sub: "Instant Razorpay UPI & Cards" },
+            { icon: AtelierSealIcon, title: "Mumbai Craftsmanship", sub: "Direct from Jogeshwari East" },
           ].map((usp) => {
             const Icon = usp.icon;
             return (
@@ -344,8 +350,8 @@ export default async function HomePage() {
         <Reveal>
           <div className="lux-card grid grid-cols-1 items-center gap-6 rounded-2xl p-8 md:grid-cols-12">
             <div className="md:col-span-8">
-              <h2 className="font-serif text-2xl font-light sm:text-3xl" style={{ color: "var(--text)" }}>
-                Get 10% Off Your Prepaid Order with Code <span className="font-medium" style={{ color: "var(--gold)" }}>ZAHEED10</span>
+                <h2 className="font-serif text-2xl font-light sm:text-3xl" style={{ color: "var(--text)" }}>
+                Get 10% Off Your Prepaid Order with Code <span className="font-mono text-xl font-medium tracking-wider sm:text-2xl" style={{ color: "var(--gold)" }}>ZAHEED10</span>
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
                 Visit our Mumbai flagship near Sunni Jama Masjid, Bandra Plot, Jogeshwari East, Mumbai 400060. Contact Us:{" "}
