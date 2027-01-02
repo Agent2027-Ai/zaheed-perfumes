@@ -406,10 +406,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
                 <Link
                   href="/checkout"
                   onClick={() => setCartOpen(false)}
-                  className="btn-gold block w-full rounded py-3.5 text-center text-xs"
+                  className="btn-gold block w-full rounded-xl py-3.5 text-center text-xs font-bold"
                 >
-                  Proceed to Secure Checkout
+                  Checkout Securely via UPI / Card — ₹{netSubtotal}
                 </Link>
+                <p className="mt-2.5 text-center text-[10.5px]" style={{ color: "var(--text-muted)" }}>
+                  100% Prepaid · Razorpay Secured · Fast Mumbai Dispatch
+                </p>
               </div>
             )}
           </div>

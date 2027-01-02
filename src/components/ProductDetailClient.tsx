@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, MapPin, Bell, Layers, Star, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Check, MapPin, Bell, Layers, Star, Sparkles, Gift } from "lucide-react";
 import { useApp } from "./Providers";
 import { FragranceNotesPyramid } from "./FragranceNotesPyramid";
 import { getVariantImage } from "./ProductCard";
@@ -50,7 +51,8 @@ export function ProductDetailClient({
   layeringPartner?: LayeringPartner | null;
   initialReviews?: PublicReview[];
 }) {
-  const { addToCart, showToast } = useApp();
+  const router = useRouter();
+  const { addToCart, setCartOpen, showToast } = useApp();
   const images = product.images.length > 0 ? product.images : ["/images/zaheed/brand-rbwei5.webp"];
 
   const validVariants = product.variants.filter((v) => !/20\s*ml/i.test(v.label));
@@ -359,24 +361,74 @@ export function ProductDetailClient({
               )}
             </form>
           ) : (
-            <div className="mt-6 flex gap-3">
-              <button
-                onClick={() => {
-                  if (!activeVar) return;
-                  addToCart({
-                    productId: product.id,
-                    slug: product.slug,
-                    title: product.title,
-                    variantId: activeVar.id,
-                    variantName: activeVar.label,
-                    price: activeVar.price,
-                    image: activeImg,
-                  });
+            <div className="mt-6 space-y-3">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!activeVar) return;
+                    addToCart({
+                      productId: product.id,
+                      slug: product.slug,
+                      title: product.title,
+                      variantId: activeVar.id,
+                      variantName: activeVar.label,
+                      price: activeVar.price,
+                      image: activeImg,
+                    });
+                  }}
+                  className="btn-outline-gold rounded-xl py-3.5 text-xs font-bold"
+                >
+                  Add to Bag — ₹{activeVar.price}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!activeVar) return;
+                    addToCart({
+                      productId: product.id,
+                      slug: product.slug,
+                      title: product.title,
+                      variantId: activeVar.id,
+                      variantName: activeVar.label,
+                      price: activeVar.price,
+                      image: activeImg,
+                    });
+                    setCartOpen(false);
+                    router.push("/checkout");
+                  }}
+                  className="btn-gold rounded-xl py-3.5 text-xs font-bold"
+                >
+                  Buy Now (UPI) — ₹{activeVar.price}
+                </button>
+              </div>
+
+              {/* Smart Gift Hamper Upsell */}
+              <div
+                className="flex items-center justify-between gap-3 rounded-xl border p-3.5"
+                style={{
+                  borderColor: "var(--border-strong)",
+                  background: "var(--gold-tint)",
                 }}
-                className="btn-gold flex-1 rounded-lg py-4 text-xs"
               >
-                Add {activeVar.label} to Bag — ₹{activeVar.price}
-              </button>
+                <div className="flex items-center gap-2.5">
+                  <Gift className="h-4 w-4 shrink-0" style={{ color: "var(--gold)" }} aria-hidden="true" />
+                  <div>
+                    <div className="text-xs font-bold" style={{ color: "var(--gold)" }}>
+                      Make it a 3×10ml Gift Hamper — ₹399
+                    </div>
+                    <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                      Bundle any 3 pocket sprays and save automatically
+                    </div>
+                  </div>
+                </div>
+                <Link
+                  href="/discovery-pack"
+                  className="btn-gold shrink-0 rounded-lg px-3 py-2 text-[11px] font-bold"
+                >
+                  Build
+                </Link>
+              </div>
             </div>
           )}
 
@@ -541,19 +593,20 @@ export function ProductDetailClient({
       {/* Sticky Mobile Quick-Buy Bar */}
       {!isOut && activeVar && (
         <div
-          className="fixed bottom-[54px] left-0 right-0 z-30 flex items-center justify-between border-t px-4 py-2.5 backdrop-blur-xl md:hidden"
+          className="fixed bottom-[54px] left-0 right-0 z-30 flex items-center justify-between border-t px-4 py-2.5 md:hidden"
           style={{ background: "var(--nav-bg)", borderColor: "var(--border-strong)" }}
         >
-          <div>
-            <div className="font-serif text-base font-semibold leading-tight" style={{ color: "var(--gold)" }}>
+          <div className="min-w-0 pr-2">
+            <div className="truncate font-serif text-base leading-tight" style={{ color: "var(--text)" }}>
               {product.title}
             </div>
-            <div className="text-xs font-bold">
+            <div className="tabular-nums text-xs font-bold" style={{ color: "var(--gold)" }}>
               {activeVar.label} • ₹{activeVar.price}
             </div>
           </div>
           <button
-            onClick={() =>
+            type="button"
+            onClick={() => {
               addToCart({
                 productId: product.id,
                 slug: product.slug,
@@ -562,11 +615,13 @@ export function ProductDetailClient({
                 variantName: activeVar.label,
                 price: activeVar.price,
                 image: activeImg,
-              })
-            }
-            className="btn-gold px-5 py-2.5 text-[11px]"
+              });
+              setCartOpen(false);
+              router.push("/checkout");
+            }}
+            className="btn-gold shrink-0 rounded-xl px-4 py-2.5 text-[11px] font-bold"
           >
-            Add to Bag
+            Buy Now (UPI)
           </button>
         </div>
       )}

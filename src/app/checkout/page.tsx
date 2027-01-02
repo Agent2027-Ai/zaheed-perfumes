@@ -396,10 +396,28 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting || cart.length === 0}
-            className="btn-gold mt-6 w-full rounded-lg py-4 text-xs"
+            className="btn-gold mt-6 w-full rounded-xl py-4 text-xs font-bold"
           >
-            {submitting ? "Processing Payment..." : `Pay ₹${total} Securely via Razorpay`}
+            {submitting ? "Processing Payment..." : `Pay ₹${total} Securely via Razorpay (UPI / Card)`}
           </button>
+
+          <div
+            className="mt-4 grid grid-cols-3 gap-2 rounded-xl border p-3 text-center text-[11px]"
+            style={{ borderColor: "var(--border)", background: "var(--bg-elevated)", color: "var(--text-muted)" }}
+          >
+            <div>
+              <strong className="block text-xs" style={{ color: "var(--text)" }}>100% Prepaid</strong>
+              Razorpay Secured
+            </div>
+            <div>
+              <strong className="block text-xs" style={{ color: "var(--text)" }}>Fast Dispatch</strong>
+              24h Mumbai Ship
+            </div>
+            <div>
+              <strong className="block text-xs" style={{ color: "var(--text)" }}>Zero-Leakage</strong>
+              Free Replacement
+            </div>
+          </div>
         </form>
 
         {/* Order Summary */}

@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Jost, JetBrains_Mono } from "next/font/google";
+import { Marcellus, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { StoreHeader } from "@/components/StoreHeader";
 import { StoreFooter } from "@/components/StoreFooter";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { WelcomePopup } from "@/components/WelcomePopup";
+import { SocialProofToast } from "@/components/SocialProofToast";
 
-const serif = Bodoni_Moda({
+const serif = Marcellus({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["400"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const sans = Jost({
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -55,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main-content" className="min-h-[75vh]">{children}</main>
           <StoreFooter />
           <WhatsAppFloat />
+          <SocialProofToast />
           <WelcomePopup />
         </Providers>
       </body>

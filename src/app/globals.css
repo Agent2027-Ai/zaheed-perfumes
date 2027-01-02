@@ -2,27 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Default: Refined Obsidian Noir & Brushed Champagne Gold */
+/* Default: High-Converting Luxury D2C Obsidian Noir & Brushed Gold */
 :root,
 [data-theme="dark"] {
-  --bg: #0a0908;
-  --bg-elevated: #12110f;
-  --bg-card: #161412;
-  --bg-subtle: #1d1a16;
-  --border: rgba(212, 175, 55, 0.16);
-  --border-strong: rgba(212, 175, 55, 0.42);
-  --gold: #d4af37;
-  --gold-bright: #e6c767;
-  --gold-tint: rgba(212, 175, 55, 0.1);
-  --gold-gradient: linear-gradient(135deg, #e5c667 0%, #c9a233 100%);
-  --text: #f5f0e6;
-  --text-muted: #aba190;
-  --nav-bg: rgba(10, 9, 8, 0.96);
-  --btn-bg: #d4af37;
-  --btn-hover: #e3c154;
-  --btn-text: #0a0908;
-  --shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.62);
-  --radius-sm: 6px;
+  --bg: #0a0a0d;
+  --bg-elevated: #121217;
+  --bg-card: #15151b;
+  --bg-subtle: #1d1d25;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(223, 192, 98, 0.4);
+  --gold: #dfc062;
+  --gold-bright: #f0d785;
+  --gold-tint: rgba(223, 192, 98, 0.13);
+  --gold-gradient: linear-gradient(135deg, #f0d785 0%, #cfa43a 100%);
+  --text: #f7f4ee;
+  --text-muted: #a29c91;
+  --nav-bg: rgba(10, 10, 13, 0.97);
+  --btn-bg: #dfc062;
+  --btn-hover: #ecd17d;
+  --btn-text: #0a0a0d;
+  --shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
+  --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
@@ -30,22 +30,22 @@
 
 /* Light Mode: Warm Alabaster & Antique Gold */
 [data-theme="bright"] {
-  --bg: #f9f6f0;
+  --bg: #fbf9f5;
   --bg-elevated: #ffffff;
-  --bg-card: #fffdf9;
-  --bg-subtle: #f2ece0;
-  --border: rgba(138, 102, 22, 0.16);
-  --border-strong: rgba(138, 102, 22, 0.42);
-  --gold: #8c6512;
-  --gold-bright: #a87b1a;
-  --gold-tint: rgba(140, 101, 18, 0.08);
-  --gold-gradient: linear-gradient(135deg, #a87b1a 0%, #8c6512 100%);
-  --text: #1b1712;
-  --text-muted: #5c5345;
-  --nav-bg: rgba(249, 246, 240, 0.97);
-  --btn-bg: #1b1712;
-  --btn-hover: #312a20;
-  --btn-text: #f9f6f0;
+  --bg-card: #ffffff;
+  --bg-subtle: #f3efe6;
+  --border: rgba(20, 18, 15, 0.1);
+  --border-strong: rgba(168, 130, 36, 0.42);
+  --gold: #9a7318;
+  --gold-bright: #b48822;
+  --gold-tint: rgba(154, 115, 24, 0.09);
+  --gold-gradient: linear-gradient(135deg, #b48822 0%, #8f6914 100%);
+  --text: #161412;
+  --text-muted: #625c52;
+  --nav-bg: rgba(251, 249, 245, 0.97);
+  --btn-bg: #161412;
+  --btn-hover: #2d2822;
+  --btn-text: #fbf9f5;
   --shadow: 0 14px 34px -12px rgba(48, 36, 12, 0.14);
 }
 

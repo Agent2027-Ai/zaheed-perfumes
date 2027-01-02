@@ -4,20 +4,18 @@ import { useState } from "react";
 import Link from "next/link";
 import { ProductCard, StoreProduct } from "./ProductCard";
 
-const NOTE_CHIPS = [
-  { id: "ALL", label: "All Notes" },
-  { id: "oud", label: "Oudh" },
-  { id: "vanilla", label: "Vanilla" },
-  { id: "caramel", label: "Caramel" },
-  { id: "rose", label: "Rose" },
-  { id: "aqua", label: "Aquatic" },
-  { id: "peach", label: "Peach" },
-  { id: "saffron", label: "Saffron" },
-];
+const VIBE_FILTERS = [
+  { id: "ALL", label: "All Scents" },
+  { id: "OUDH", label: "Oudh Icons" },
+  { id: "NIGHT", label: "Date Night & Party" },
+  { id: "TRIAL", label: "₹149 Trials (10ml)" },
+  { id: "DAILY", label: "Office & Daily" },
+  { id: "GIFT", label: "Gift Hamper" },
+] as const;
 
 export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
   const [activeTab, setActiveTab] = useState<"BEST" | "For Him" | "For Her" | "Gift Set" | "ALL">("BEST");
-  const [activeNote, setActiveNote] = useState("ALL");
+  const [activeVibe, setActiveVibe] = useState<(typeof VIBE_FILTERS)[number]["id"]>("ALL");
 
   const tabs: { id: typeof activeTab; label: string }[] = [
     { id: "BEST", label: "Best Sellers" },
@@ -35,19 +33,27 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
       : products.filter((p) => p.category === activeTab);
 
   const list =
-    activeNote === "ALL"
+    activeVibe === "ALL"
       ? baseList
-      : products.filter((p) => `${p.title} ${p.shortDescription}`.toLowerCase().includes(activeNote));
+      : products.filter((p) => {
+          const text = `${p.title} ${p.shortDescription} ${p.category}`.toLowerCase();
+          if (activeVibe === "OUDH") return /oud|agarwood/.test(text);
+          if (activeVibe === "NIGHT") return /oud|seduction|baddie|rizz|wanted|night|date|caramel|honey/.test(text);
+          if (activeVibe === "TRIAL") return p.variants.some((v) => /10\s*ml/i.test(v.label) && v.stock > 0);
+          if (activeVibe === "DAILY") return /aqua|velvet|peach|fresh|everyday|citrus/.test(text);
+          if (activeVibe === "GIFT") return p.category === "Gift Set" || /gift/.test(text);
+          return true;
+        });
 
   return (
     <div>
       <div
-        className="mb-5 flex flex-col items-center justify-between gap-4 border-b pb-3 sm:flex-row"
+        className="mb-4 flex flex-col items-center justify-between gap-4 border-b pb-3 sm:flex-row"
         style={{ borderColor: "var(--border)" }}
       >
         <div role="tablist" aria-label="Fragrance categories" className="flex flex-wrap justify-center gap-6 sm:justify-start">
           {tabs.map((t) => {
-            const active = activeTab === t.id && activeNote === "ALL";
+            const active = activeTab === t.id && activeVibe === "ALL";
             return (
               <button
                 key={t.id}
@@ -56,9 +62,9 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
                 aria-selected={active}
                 onClick={() => {
                   setActiveTab(t.id);
-                  setActiveNote("ALL");
+                  setActiveVibe("ALL");
                 }}
-                className="tabular-nums border-b-2 pb-2 text-xs font-medium tracking-[0.06em] transition-colors hover:opacity-90"
+                className="tabular-nums border-b-2 pb-2 text-xs font-semibold tracking-[0.06em] transition-colors hover:opacity-90"
                 style={{
                   borderColor: active ? "var(--gold)" : "transparent",
                   color: active ? "var(--gold)" : "var(--text-muted)",
@@ -80,24 +86,24 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
         </div>
       </div>
 
-      {/* Note Filter Pills */}
-      <div className="mb-8 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by scent note">
-        {NOTE_CHIPS.map((chip) => {
-          const active = activeNote === chip.id;
+      {/* Shop by Vibe / Occasion Quick Filters */}
+      <div className="mb-7 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Shop by vibe or occasion">
+        {VIBE_FILTERS.map((vibe) => {
+          const active = activeVibe === vibe.id;
           return (
             <button
-              key={chip.id}
+              key={vibe.id}
               type="button"
               aria-pressed={active}
-              onClick={() => setActiveNote(chip.id)}
-              className="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
+              onClick={() => setActiveVibe(vibe.id)}
+              className="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors"
               style={{
                 borderColor: active ? "var(--gold)" : "var(--border)",
-                background: active ? "var(--gold-tint)" : "var(--bg-card)",
-                color: active ? "var(--gold)" : "var(--text-muted)",
+                background: active ? "var(--btn-bg)" : "var(--bg-card)",
+                color: active ? "var(--btn-text)" : "var(--text-muted)",
               }}
             >
-              {chip.label}
+              {vibe.label}
             </button>
           );
         })}
@@ -106,12 +112,12 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
       {list.length === 0 ? (
         <div className="lux-card py-14 text-center">
           <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-            No fragrances match this note filter.
+            No fragrances match this vibe filter.
           </p>
           <button
             type="button"
             onClick={() => {
-              setActiveNote("ALL");
+              setActiveVibe("ALL");
               setActiveTab("ALL");
             }}
             className="btn-outline-gold mt-4 px-5 py-2 text-xs"
@@ -120,7 +126,7 @@ export function TabbedCatalog({ products }: { products: StoreProduct[] }) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-4">
           {list.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

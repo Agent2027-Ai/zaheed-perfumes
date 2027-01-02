@@ -37,6 +37,23 @@ export function StoreHeader() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchHit[]>([]);
   const [searching, setSearching] = useState(false);
+  const [dispatchCountdown, setDispatchCountdown] = useState("02h 14m");
+
+  useEffect(() => {
+    const updateCountdown = () => {
+      const now = new Date();
+      const cutoff = new Date(now);
+      cutoff.setHours(18, 0, 0, 0);
+      if (now >= cutoff) cutoff.setDate(cutoff.getDate() + 1);
+      const diffSec = Math.max(0, Math.floor((cutoff.getTime() - now.getTime()) / 1000));
+      const h = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+      setDispatchCountdown(`${h}h ${m}m`);
+    };
+    updateCountdown();
+    const id = setInterval(updateCountdown, 30000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -73,14 +90,25 @@ export function StoreHeader() {
   return (
     <>
       <div
-        className="border-b px-4 py-2 text-[11px] font-medium tracking-[0.06em]"
+        className="border-b px-4 py-2 text-[11px] font-medium tracking-[0.04em]"
         style={{ background: "var(--bg-elevated)", borderColor: "var(--border)", color: "var(--text-muted)" }}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <p className="truncate">
-            Complimentary shipping above <span className="tabular-nums font-semibold" style={{ color: "var(--gold)" }}>₹499</span>
-            <span className="mx-2 opacity-40">|</span>
-            Gift Hamper at <span className="tabular-nums font-semibold" style={{ color: "var(--gold)" }}>₹399</span>
+            Order in{" "}
+            <span
+              className="tabular-nums rounded px-1.5 py-0.5 font-semibold"
+              style={{ background: "var(--gold-tint)", color: "var(--gold)" }}
+            >
+              {dispatchCountdown}
+            </span>{" "}
+            for <strong style={{ color: "var(--text)" }}>Same-Day Mumbai Dispatch</strong>
+            <span className="mx-2 opacity-40">•</span>
+            Free Shipping above <span className="tabular-nums font-semibold" style={{ color: "var(--gold)" }}>₹499</span>
+            <span className="mx-2 hidden opacity-40 sm:inline">•</span>
+            <span className="hidden sm:inline">
+              3×10ml Gift Hamper <span className="tabular-nums font-semibold" style={{ color: "var(--gold)" }}>₹399</span>
+            </span>
           </p>
           <div className="hidden items-center gap-3.5 sm:flex" style={{ color: "var(--gold)" }}>
             <a

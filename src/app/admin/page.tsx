@@ -834,44 +834,64 @@ export default function AdminPortalPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="lux-card rounded-xl p-5">
-                <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
-                  Period Revenue
-                </span>
-                <div className="mt-2 text-3xl font-bold" style={{ color: "var(--gold)" }}>
+              <div className="lux-card rounded-2xl p-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+                    Period Revenue
+                  </span>
+                  <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "rgba(52, 211, 153, 0.14)", color: "#34d399" }}>
+                    100% Prepaid
+                  </span>
+                </div>
+                <div className="tabular-nums mt-2 text-3xl font-bold" style={{ color: "var(--text)" }}>
                   ₹{report?.summary.totalRevenue ?? 0}
                 </div>
+                <div className="tabular-nums mt-1 text-xs" style={{ color: "var(--gold)" }}>
+                  ₹{report?.summary.razorpayRevenue ?? 0} via Razorpay UPI/Card
+                </div>
               </div>
-              <div className="lux-card rounded-xl p-5">
-                <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+              <div className="lux-card rounded-2xl p-5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
                   Total Orders
                 </span>
-                <div className="mt-2 text-3xl font-bold" style={{ color: "var(--gold)" }}>
+                <div className="tabular-nums mt-2 text-3xl font-bold" style={{ color: "var(--text)" }}>
                   {report?.summary.totalOrders ?? 0}
                 </div>
-              </div>
-              <div className="lux-card rounded-xl p-5">
-                <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
-                  Prepaid Online (Razorpay)
-                </span>
-                <div className="mt-2 text-3xl font-bold" style={{ color: "var(--gold)" }}>
-                  ₹{report?.summary.razorpayRevenue ?? 0}
-                </div>
-                <div className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
+                <div className="tabular-nums mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
                   {report?.summary.razorpayCount ?? 0} verified online orders
                 </div>
               </div>
-              <div className="lux-card rounded-xl p-5">
-                <span className="text-[11px] uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+              <div className="lux-card rounded-2xl p-5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
                   Avg Order Value
                 </span>
-                <div className="mt-2 text-3xl font-bold" style={{ color: "var(--gold)" }}>
+                <div className="tabular-nums mt-2 text-3xl font-bold" style={{ color: "var(--gold)" }}>
                   ₹{report?.summary.avgOrderValue ?? 0}
                 </div>
-                <div className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
-                  ₹{report?.summary.totalDiscount ?? 0} promo discounts
+                <div className="tabular-nums mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
+                  ₹{report?.summary.totalDiscount ?? 0} promo &amp; bundle savings
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setTab("products")}
+                className="lux-card lux-card-interactive rounded-2xl p-5 text-left"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+                    Low Stock Alerts
+                  </span>
+                  <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "rgba(251, 191, 36, 0.14)", color: "#fbbf24" }}>
+                    Inventory
+                  </span>
+                </div>
+                <div className="tabular-nums mt-2 text-3xl font-bold" style={{ color: "var(--text)" }}>
+                  {products.reduce((acc, p) => acc + p.variants.filter((v) => v.stock <= 5).length, 0)}
+                </div>
+                <div className="mt-1 text-xs font-medium" style={{ color: "var(--gold)" }}>
+                  Manage stock &amp; pricing →
+                </div>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
